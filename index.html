@@ -1,0 +1,2055 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>جلسه مجازی | پلتفرم برگزاری آنلاین جلسات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf5ff;--panel:#fff;--line:#dbeafe;--text:#0f172a;--muted:#64748b;
+  --sky:#0284c7;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--violet:#7c3aed;
+  --shadow:0 12px 32px rgba(15,23,42,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;user-select:none}
+button,input,select,textarea{font:inherit}
+button{color:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.ltr{direction:ltr;text-align:left}
+.muted{color:var(--muted)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:99px}
+
+body.is-participant .host-tool,
+body.is-participant .host-only,
+body.is-participant #recordBtn,
+body.is-participant #screenBtn,
+body.is-participant #uploadBtn,
+body.is-participant #boardBtn,
+body.is-participant #pollBtn,
+body.is-participant #examBtn,
+body.is-participant #camBtn,
+body.is-participant #layoutBtn,
+body.is-participant #reportsBtn,
+body.is-participant #endMeetingBtn{display:none!important}
+body.is-participant #restoreTeacherBoxBtn{display:none!important}
+body.waiting-host .bottom-dock-wrap,body.waiting-host .right-sidebar{opacity:.45;pointer-events:none}
+
+.btn{min-height:40px;border-radius:12px;padding:0 15px;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.18s;box-shadow:0 6px 18px rgba(2,132,199,.25);white-space:nowrap;font-size:12.5px}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.secondary{background:#fff;color:#0369a1;border:1px solid #bae6fd;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#059669,#10b981)}
+.btn.red{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.btn.amber{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.btn.small{min-height:26px;padding:0 8px;border-radius:7px;font-size:10px}
+.btn.block{width:100%}
+.field{width:100%;height:40px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:0 10px;font-size:12px}
+.field:focus{outline:none;border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+.label{display:block;font-size:11px;color:#334155;margin:8px 2px 4px;font-weight:700}
+.app{height:100%;display:flex;flex-direction:column}
+
+/* Landing */
+.home{height:100%;overflow:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 90px;background:radial-gradient(circle at 15% 15%,rgba(56,189,248,.28),transparent 45%),radial-gradient(circle at 85% 85%,rgba(129,140,248,.22),transparent 45%),linear-gradient(160deg,#e0f2fe 0%,#f8fbff 50%,#dbeafe 100%)}
+.home-clouds{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.55}
+.home-clouds span{position:absolute;border-radius:50%;filter:blur(42px)}
+.home-clouds span:nth-child(1){width:300px;height:180px;background:#bae6fd;top:8%;left:8%}
+.home-clouds span:nth-child(2){width:280px;height:160px;background:#ddd6fe;bottom:12%;right:10%}
+.home-clouds span:nth-child(3){width:220px;height:140px;background:#fbcfe8;top:50%;left:60%;opacity:.6}
+.landing-top{position:fixed;top:16px;left:20px;right:20px;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto}
+.landing-brand{display:flex;align-items:center;gap:10px}
+.landing-brand .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(14,165,233,.35)}
+.landing-brand strong{font-size:18px;font-weight:900;color:#0c4a6e}
+.landing-brand span{font-size:11px;color:#0369a1;display:block;font-weight:600}
+.landing-card{position:relative;z-index:2;width:min(100%,420px);background:rgba(255,255,255,.86);backdrop-filter:blur(24px);border:1px solid rgba(125,211,252,.75);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 24px 60px rgba(2,132,199,.18),inset 0 1px 0 #fff}
+.landing-logo-big{width:68px;height:68px;border-radius:22px;margin:0 auto 18px;background:linear-gradient(135deg,#0284c7,#6366f1);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(14,165,233,.35)}
+.landing-logo-big svg{width:32px;height:32px}
+.landing-card h1{margin:0 0 6px;font-size:24px;font-weight:900;color:#0c4a6e}
+.landing-card p{margin:0 0 24px;font-size:12.5px;color:#475569;font-weight:500}
+.landing-actions{display:flex;flex-direction:column;gap:10px}
+.landing-actions .btn{height:48px;font-size:14px;border-radius:14px}
+.designer-card{position:fixed;bottom:14px;right:14px;z-index:50;width:205px;background:rgba(255,255,255,.92);border:1px solid #7dd3fc;border-radius:14px;padding:8px 9px;box-shadow:0 10px 24px rgba(2,132,199,.16);font-size:8.8px}
+.d-header{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.d-img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #0ea5e9}
+.d-titles strong{display:block;font-size:10px;color:#0c4a6e;font-weight:900}
+.d-titles span{font-size:7px;color:#0284c7;font-weight:700;direction:ltr;display:block}
+.d-body{font-size:8px;color:#334155;line-height:1.45;border-top:1px solid #e0f2fe;padding-top:4px;margin-bottom:4px}
+.d-footer{display:flex;gap:4px}
+.social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;padding:3px;border-radius:6px;font-size:8px;font-weight:800}
+.social-btn.tg{background:#e0f2fe;color:#0284c7;border:1px solid #bae6fd}
+.social-btn.shad{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+
+/* Meeting */
+.meeting{height:100%;display:flex;flex-direction:column;background:#1e293b}
+.topbar{height:44px;background:linear-gradient(180deg,#1e293b,#0f172a);border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between;padding:0 8px;gap:6px;color:#f8fafc;flex-shrink:0;z-index:35;overflow-x:auto}
+.top-right{display:flex;align-items:center;gap:7px;min-width:0}
+.top-logo{width:28px;height:28px;border-radius:8px;background:#0284c7;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.room-info strong{display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.room-info span{font-size:9px;color:#94a3b8;display:block}
+.top-center{display:flex;align-items:center;gap:5px}
+.rec-badge{display:flex;align-items:center;gap:4px;background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.45);padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:800}
+.rec-badge i{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.timer-pill{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.09);padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.top-actions{display:flex;align-items:center;gap:4px}
+.top-btn{height:28px;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.top-btn.primary{background:#0284c7;border-color:#38bdf8;color:#fff}
+.top-btn.danger{background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.45);color:#fecaca}
+.top-btn.amber{background:rgba(245,158,11,.25);border-color:rgba(245,158,11,.5);color:#fde68a}
+
+.meeting-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 320px;gap:6px;padding:6px;background:#1e293b;direction:ltr}
+.meeting-body.stage-maximized{grid-template-columns:1fr 0px}
+.meeting-body.stage-maximized .right-sidebar{display:none}
+.stage-wrap{direction:rtl;min-width:0;min-height:0;position:relative;background:#0f172a;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #334155;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.stage-topbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:rgba(15,23,42,.9);border-bottom:1px solid #334155;padding:3px 6px;z-index:12;flex-shrink:0}
+.stage-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tool-btn{height:25px;padding:0 7px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:800;font-size:9.5px;display:inline-flex;align-items:center;gap:3px}
+.tool-btn.active{background:#0284c7;border-color:#38bdf8;color:#fff}
+.tool-btn.danger{background:#7f1d1d;border-color:#ef4444;color:#fecaca}
+.stage-area{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+.stage-box{position:relative;background:#000;border-radius:8px;overflow:hidden;max-width:100%;max-height:100%}
+.stage-box canvas,.stage-box video,.stage-box img{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+#stageCanvas{object-fit:fill}
+#interactCanvas{z-index:8;touch-action:none;cursor:crosshair}
+#remoteStageVideo{z-index:6;object-fit:contain;display:none}
+#remoteStageImg{z-index:5;object-fit:contain;display:none;background:#fff}
+#guestOverlayImg{z-index:7;object-fit:contain;display:none;background:#fff;pointer-events:none}
+.stage-bottom{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:14;display:flex;align-items:center;gap:4px;background:rgba(15,23,42,.85);border:1px solid rgba(125,211,252,.45);border-radius:99px;padding:3px 8px;color:#fff;font-size:10px;backdrop-filter:blur(8px);max-width:96%;overflow-x:auto}
+.stage-bottom button{height:24px;padding:0 7px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:10px;white-space:nowrap}
+.stage-bottom button.active{background:#0284c7;border-color:#38bdf8}
+.media-bar{position:absolute;top:6px;right:6px;z-index:16;background:rgba(15,23,42,.88);border:1px solid #38bdf8;border-radius:12px;padding:4px 7px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;max-width:94%}
+.media-bar input[type=range]{width:110px;accent-color:#38bdf8}
+.media-bar button{background:#0284c7;color:#fff;border-radius:7px;padding:2px 7px;font-weight:800;font-size:10px}
+.wb-tools,.file-tools{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.file-text-item{position:absolute;z-index:9;direction:rtl;background:rgba(255,255,255,.88);border:1.5px dashed rgba(2,132,199,.65);border-radius:8px;padding:2px 7px;cursor:move;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.12);max-width:80%;white-space:pre-wrap;word-break:break-word;pointer-events:none}
+.speaking-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#dcfce7;color:#166534;font-size:9px;border:1px solid #86efac;animation:spk .8s infinite alternate;vertical-align:middle;margin-right:3px}
+@keyframes spk{from{transform:scale(.9);opacity:.7}to{transform:scale(1.12);opacity:1}}
+
+/* Sidebar */
+.right-sidebar{direction:rtl;min-height:0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.sidebar-mobile-head{display:none;align-items:center;justify-content:space-between;background:#0f172a;color:#fff;padding:6px 9px;border-radius:10px;font-size:11.5px;font-weight:800}
+.sidebar-close-btn{background:#ef4444;color:#fff;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800}
+.sidebar-video-box{height:128px;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid #334155;position:relative;overflow:hidden;flex-shrink:0;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.sidebar-video-box video{width:100%;height:100%;object-fit:cover;display:none;background:#000}
+.sidebar-video-box.camera-on video{display:block}
+.sv-placeholder{text-align:center;color:#e2e8f0;padding:6px}
+.sv-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;margin:0 auto 3px}
+.sv-name{position:absolute;bottom:5px;right:6px;background:rgba(2,132,199,.92);color:#fff;padding:2px 7px;border-radius:7px;font-size:9.5px;font-weight:800}
+.sv-role-badge{position:absolute;top:5px;left:6px;background:rgba(16,185,129,.85);color:#fff;padding:2px 6px;border-radius:99px;font-size:8.5px;font-weight:800}
+.teacher-box-close{position:absolute;top:4px;right:4px;z-index:5;width:22px;height:22px;border-radius:50%;background:rgba(239,68,68,.85);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center}
+.teacher-box-enlarge{position:absolute;top:4px;left:4px;z-index:5;width:24px;height:22px;border-radius:6px;background:rgba(2,132,199,.85);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center}
+.teacher-box-restore{height:30px;border-radius:9px;background:#0f172a;color:#e0f2fe;border:1px solid #38bdf8;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0}
+.side-users-panel{background:linear-gradient(180deg,#fff,#f0f9ff);border:1px solid #bae6fd;border-radius:12px;padding:6px;max-height:136px;display:flex;flex-direction:column;flex-shrink:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:900;color:#0c4a6e;margin-bottom:3px}
+.participants-scroll{overflow:auto;flex:1}
+.user-row{display:flex;align-items:center;gap:5px;padding:4px 5px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:4px}
+.user-avatar{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:8.5px;font-weight:900;flex-shrink:0}
+.user-meta{flex:1;min-width:0}
+.user-meta strong{display:block;font-size:9.2px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.user-meta span{font-size:7.8px;color:#64748b}
+.user-actions{display:flex;gap:2px;flex-wrap:wrap}
+.ua-btn{width:22px;height:22px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;display:grid;place-items:center;color:#475569;font-size:9px}
+.ua-btn.danger:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.ua-btn.promoted{background:#dcfce7;color:#166534;border-color:#86efac}
+.ua-btn.on{background:#e0f2fe;color:#0284c7;border-color:#38bdf8}
+
+.side-chat-panel{flex:1;min-height:0;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:6px 8px;background:linear-gradient(90deg,#e0f2fe,#ede9fe);border-bottom:1px solid #bae6fd;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:900;color:#0c4a6e;flex-shrink:0}
+.chat-head-btns{display:flex;gap:4px}
+.mini-btn{height:22px;padding:0 6px;border-radius:6px;border:1px solid #bae6fd;background:#fff;color:#0369a1;font-size:9px;font-weight:800;display:inline-flex;align-items:center;gap:2px}
+.mini-btn.danger{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.chat-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px}
+.chat-bubble{max-width:94%;padding:5px 9px;border-radius:13px;font-size:11px;line-height:1.45;align-self:flex-start;border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 8px rgba(15,23,42,.05);position:relative;word-break:break-word}
+.chat-bubble.mine{border-bottom-left-radius:4px}
+.chat-bubble:not(.mine){border-bottom-right-radius:4px}
+.chat-bubble .cb-head{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;margin-bottom:2px;opacity:.9;flex-wrap:wrap}
+.chat-bubble .cb-dot{width:6px;height:6px;border-radius:50%}
+.chat-bubble .cb-time{margin-right:auto;font-size:8px;opacity:.65;font-weight:600}
+.chat-act-btn{background:rgba(2,132,199,.12);color:#0284c7;border-radius:5px;padding:1px 4px;font-size:8.5px;font-weight:800;margin-right:2px}
+.chat-act-btn.del{background:rgba(239,68,68,.12);color:#dc2626}
+.reply-quote{background:rgba(15,23,42,.06);border-right:3px solid #7c3aed;border-radius:6px;padding:2px 5px;margin-bottom:3px;font-size:9.5px;color:#475569}
+.reply-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#ede9fe;border-top:1px solid #c4b5fd;padding:3px 7px;font-size:9.5px;color:#5b21b6;font-weight:700}
+.reply-bar button{background:#ef4444;color:#fff;border-radius:6px;padding:1px 5px;font-size:9.5px;font-weight:900}
+.chat-locked-banner{background:#fef3c7;color:#92400e;padding:3px 7px;border-radius:7px;font-size:10px;font-weight:700;margin:3px 5px}
+.chat-box{display:flex;gap:5px;padding:5px;border-top:1px solid #e2e8f0;background:#fff}
+.chat-box input{flex:1;height:32px;border-radius:9px;border:1px solid #cbd5e1;padding:0 8px;font-size:11px}
+.chat-box button{width:32px;height:32px;border-radius:9px;background:#0284c7;color:#fff;display:grid;place-items:center}
+.att-table{width:100%;border-collapse:collapse;font-size:9.5px;text-align:right}
+.att-table th,.att-table td{border:1px solid #e2e8f0;padding:3px 4px}
+.att-table th{background:#f1f5f9;font-weight:800}
+
+/* Bottom Dock */
+.bottom-dock-wrap{padding:3px 6px 6px;background:#1e293b;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bottom-dock{background:rgba(255,255,255,.96);border:1px solid #cbd5e1;border-radius:15px;padding:3px 7px;display:flex;align-items:center;gap:4px;box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:100%;overflow-x:auto}
+.dock-btn{min-width:42px;height:40px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#0369a1;font-size:8.2px;font-weight:800;transition:.15s;padding:0 4px;white-space:nowrap}
+.dock-btn svg{width:16px;height:16px}
+.dock-btn.active{background:#dcfce7;border-color:#86efac;color:#166534}
+.dock-btn.warning{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.dock-btn.danger{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.dock-btn.rec{background:#dc2626;color:#fff;border-color:#ef4444;animation:pulse 1.3s infinite}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 20%,rgba(56,189,248,.35),transparent 45%),radial-gradient(circle at 80% 80%,rgba(236,72,153,.25),transparent 45%),rgba(15,23,42,.65);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{width:min(100%,460px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#fff 0%,#f0f9ff 60%,#fdf2f8 100%);border-radius:22px;border:2px solid rgba(125,211,252,.85);box-shadow:0 25px 65px rgba(0,0,0,.4);color:#0f172a}
+.modal-head{padding:12px 16px;border-bottom:1px solid #dbeafe;background:linear-gradient(90deg,#e0f2fe,#ede9fe);display:flex;align-items:center;justify-content:space-between;border-radius:20px 20px 0 0}
+.modal-head h2{margin:0;font-size:15px;font-weight:900;color:#0c4a6e}
+.close{width:30px;height:30px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;font-size:16px;display:grid;place-items:center}
+.modal-body{padding:14px 16px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:8px 10px;font-size:11px;color:#0369a1;line-height:1.7;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.poll-overlay,.exam-overlay{position:absolute;inset:0;z-index:15;background:rgba(15,23,42,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl;overflow:auto}
+.poll-card,.exam-card{width:min(100%,560px);max-height:92%;overflow:auto;background:linear-gradient(145deg,#fff,#f0f9ff,#fdf2f8);border-radius:22px;padding:16px;border:2px solid #7dd3fc;box-shadow:0 25px 65px rgba(0,0,0,.45);color:#0f172a}
+.poll-card h3,.exam-card h3{margin:0 0 10px;font-size:15.5px;font-weight:900;background:linear-gradient(90deg,#0284c7,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poll-option{display:block;width:100%;text-align:right;padding:9px 12px;border-radius:12px;border:1.5px solid #bae6fd;background:#fff;margin-bottom:7px;font-weight:800;font-size:12px}
+.poll-result-row{margin-bottom:8px}
+.poll-bar-bg{height:20px;background:#e2e8f0;border-radius:8px;overflow:hidden;position:relative}
+.poll-bar-fill{height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8,#818cf8);transition:width .3s}
+.poll-bar-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:10px;font-weight:900;color:#0f172a}
+.exam-hero-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#6d28d9;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:900;border:1px solid #c4b5fd;margin-bottom:6px}
+.exam-q-card{background:rgba(255,255,255,.95);border:1.5px solid #cbd5e1;border-radius:14px;padding:11px;margin-bottom:10px;box-shadow:0 8px 22px rgba(15,23,42,.08)}
+.exam-q-card h4{margin:0 0 8px;font-size:12.5px;color:#0f172a;font-weight:900}
+.exam-opt-label{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;border:1.5px solid #e2e8f0;background:#fff;margin-bottom:6px;font-size:11.5px;font-weight:700;cursor:pointer}
+.exam-opt-badge{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:10.5px;color:#fff;flex-shrink:0}
+.opt-0{background:linear-gradient(135deg,#0284c7,#38bdf8)}
+.opt-1{background:linear-gradient(135deg,#059669,#34d399)}
+.opt-2{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.opt-3{background:linear-gradient(135deg,#7c3aed,#c084fc)}
+.waiting-overlay{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,.92),rgba(129,140,248,.92),rgba(244,114,182,.88));backdrop-filter:blur(6px);direction:rtl}
+.waiting-card{background:rgba(255,255,255,.96);border:2px solid #fff;border-radius:24px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:90%}
+.waiting-spinner{font-size:40px;animation:sw 2s linear infinite;display:inline-block}
+@keyframes sw{50%{transform:scale(1.15)}}
+.waiting-card h3{margin:8px 0 5px;color:#0c4a6e;font-size:17px;font-weight:900}
+.waiting-card p{margin:0;color:#475569;font-size:12px}
+.goodbye-screen,.ended-screen{position:fixed;inset:0;z-index:2000;background:linear-gradient(135deg,#e0f2fe,#f0f9ff,#bae6fd);display:flex;align-items:center;justify-content:center;padding:18px}
+.goodbye-card{width:min(100%,430px);background:#fff;border:1px solid #7dd3fc;border-radius:22px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.goodbye-card h2{margin:8px 0;color:#0c4a6e;font-size:18px}
+.goodbye-card p{margin:0 0 10px;color:#475569;font-size:12px;line-height:1.8}
+.goodbye-warning{background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:8px;border-radius:10px;font-size:11px;font-weight:700}
+.toast-wrap{position:fixed;top:50px;left:10px;z-index:500;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-width:80vw}
+.toast{background:#fff;border:1px solid #7dd3fc;border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:700;color:#0c4a6e;box-shadow:0 10px 26px rgba(0,0,0,.18);animation:ti .22s forwards}
+.toast.good{border-color:#86efac;background:#f0fdf4;color:#166534}
+.toast.bad{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+@keyframes ti{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#enlargeTeacherModal .modal{width:min(96vw,820px);padding:0;overflow:hidden;background:#0f172a;border-color:#38bdf8}
+#enlargeTeacherModal video{width:100%;height:min(70vh,520px);object-fit:contain;background:#000;display:block}
+
+@media(max-width:860px){
+  .meeting-body{grid-template-columns:1fr}
+  .right-sidebar{position:fixed;top:44px;bottom:52px;right:0;width:min(92vw,340px);z-index:45;background:linear-gradient(180deg,#1e293b,#0f172a);padding:6px;transform:translateX(105%);transition:.22s;box-shadow:-8px 0 26px rgba(0,0,0,.45)}
+  .right-sidebar.mobile-open{transform:none}
+  .sidebar-mobile-head{display:flex}
+  .dock-btn{min-width:38px;height:38px;font-size:7.6px}
+  .designer-card{display:none}
+  .top-btn .txt{display:none}
+  .sidebar-video-box{height:110px}
+  .side-users-panel{max-height:120px}
+  .file-side-nav{width:30px;height:50px;font-size:20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V5a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12M19 12a7 7 0 0 1-.7 3.05M12 19v3M8 22h8"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-poll" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-shad" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<div class="app">
+  <section id="home" class="home">
+    <div class="home-clouds"><span></span><span></span><span></span></div>
+    <header class="landing-top">
+      <div class="landing-brand">
+        <div class="logo"><svg><use href="#i-video"></use></svg></div>
+        <div><strong>جلسه مجازی</strong><span>سامانه برگزاری جلسات آنلاین</span></div>
+      </div>
+    </header>
+    <div class="landing-card">
+      <div class="landing-logo-big"><svg><use href="#i-video"></use></svg></div>
+      <h1>جلسه مجازی حرفه‌ای</h1>
+      <p>سریع، پایدار و تعاملی</p>
+      <div class="landing-actions">
+        <button class="btn" onclick="requestHostLogin()"><svg><use href="#i-video"></use></svg> ایجاد جلسه (ارائه‌دهندگان)</button>
+        <button class="btn secondary" onclick="openParticipantModal()"><svg><use href="#i-lock"></use></svg> ورود شرکت‌کننده</button>
+      </div>
+    </div>
+    <div class="designer-card" id="designerCard">
+      <div class="d-header">
+        <img src="https://rozup.ir/view/4384813/Abdolrasoul%20Yousefzadeh.webp" alt="عبدالرسول یوسف‌زاده" class="d-img" onerror="this.style.display='none'">
+        <div class="d-titles"><strong>عبدالرسول یوسف زاده</strong><span>Designed by: A. Yousefzadeh</span></div>
+      </div>
+      <div class="d-body">طراح و توسعه‌دهنده محتوای آموزشی: <b>عبدالرسول یوسف زاده</b>، دبیر زبان انگلیسی شهرستان خواف، استان خراسان رضوی</div>
+      <div class="d-footer">
+        <a href="https://t.me/Yousefzadeh50" target="_blank" class="social-btn tg"><svg style="width:9px;height:9px"><use href="#i-tg"></use></svg> @Yousefzadeh50</a>
+        <a href="https://shad.ir/Yousefzadeh50" target="_blank" class="social-btn shad"><svg style="width:9px;height:9px"><use href="#i-shad"></use></svg> شاد</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="meeting" class="meeting hidden">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="top-logo"><svg><use href="#i-video"></use></svg></div>
+        <div class="room-info"><strong id="meetingName">جلسه مجازی</strong><span id="meetingMeta">ارائه‌دهنده · کد: ---</span></div>
+      </div>
+      <div class="top-center">
+        <div id="recIndicator" class="rec-badge hidden"><i></i> ضبط</div>
+        <div class="timer-pill"><span id="timer">00:00:00</span></div>
+        <span id="connStatusPill" style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:800">● در حال اتصال...</span>
+      </div>
+      <div class="top-actions">
+        <button id="inviteTopBtn" class="top-btn primary" onclick="openInviteModal()"><svg style="width:12px;height:12px"><use href="#i-copy"></use></svg><span class="txt">لینک دعوت</span></button>
+        <button id="reportsBtn" class="top-btn host-only" onclick="openReportsModal()"><span class="txt">گزارش‌ها</span></button>
+        <button id="maximizeStageBtn" class="top-btn" onclick="toggleMaximizeStage()" title="بزرگ‌نمایی استیج"><span>⛶</span></button>
+        <button id="layoutBtn" class="top-btn host-only" onclick="openLayoutModal()"><span class="txt">چینش</span></button>
+        <button id="endMeetingBtn" class="top-btn amber host-only" onclick="endMeetingCompletely()">پایان جلسه</button>
+        <button class="top-btn danger" onclick="leaveMeeting()">خروج</button>
+      </div>
+    </header>
+
+    <div class="meeting-body" id="meetingBody">
+      <div class="stage-wrap">
+        <div class="stage-topbar host-only" id="stageToolbar">
+          <div class="file-tools" id="fileTools">
+            <button class="tool-btn" onclick="openFilePicker()">📁 فایل/ویدئو</button>
+            <button class="tool-btn" onclick="openFileDialog()">📄 PDF/تصویر/متن</button>
+            <button class="tool-btn active" id="toolAnnOff" onclick="setAnnMode('off')">🚫 بدون یادداشت</button>
+            <button class="tool-btn" id="toolAnnPen" onclick="setAnnMode('pen')">✏️ نوشتن</button>
+            <button class="tool-btn" id="toolAnnHigh" onclick="setAnnMode('highlighter')">🖍️ هایلایتر</button>
+            <button class="tool-btn" id="toolAnnText" onclick="setAnnMode('text')">🔤 تایپ روی فایل</button>
+            <button class="tool-btn" onclick="clearAnnotations()">🗑️ پاک کردن یادداشت</button>
+          </div>
+          <div class="wb-tools hidden" id="wbTools">
+            <button class="tool-btn active" id="wbToolPen" onclick="setWbTool('pen')">✏️ قلم</button>
+            <button class="tool-btn" id="wbToolHigh" onclick="setWbTool('highlighter')">🖍️ هایلایتر</button>
+            <button class="tool-btn" id="wbToolErase" onclick="setWbTool('eraser')">🧽 پاک‌کن</button>
+            <button class="tool-btn" id="wbToolText" onclick="setWbTool('text')">🔤 تایپ متن</button>
+            <button class="tool-btn" id="wbToolSelect" onclick="setWbTool('select')">✋ جابجایی/تغییر اندازه</button>
+            <button class="tool-btn" onclick="editSelectedWbText()">✏️ ویرایش متن</button>
+            <button class="tool-btn" onclick="deleteSelectedWbItem()">🗑️ حذف انتخاب</button>
+            <button class="tool-btn" onclick="pickWbImage()">🖼️ درج عکس</button>
+            <button class="tool-btn" onclick="downloadWbImage()">💾 دانلود وایت‌برد</button>
+            <button class="tool-btn danger" onclick="closeWhiteboard()">بستن وایت‌برد</button>
+          </div>
+          <div style="margin-right:auto;display:flex;gap:4px;align-items:center">
+            <button class="tool-btn" onclick="openScreenShare()">🖥️ اشتراک صفحه</button>
+            <button class="tool-btn" onclick="restoreWelcome()">🔄 خوش‌آمدگویی</button>
+            <button class="tool-btn" onclick="toggleCamera()">📷 دوربین</button>
+          </div>
+        </div>
+
+        <div class="stage-area" id="stageArea">
+          <div class="stage-box" id="stageBox">
+            <canvas id="stageCanvas" width="960" height="540"></canvas>
+            <canvas id="interactCanvas" width="960" height="540" class="hidden"></canvas>
+            <video id="remoteStageVideo" playsinline autoplay muted></video>
+            <img id="remoteStageImg" alt="">
+            <img id="guestOverlayImg" alt="">
+          </div>
+          <div class="media-bar hidden" id="mediaBar">
+            <button id="mediaPlayBtn" onclick="toggleMediaPlay()">▶</button>
+            <input type="range" id="mediaSeek" min="0" max="1000" value="0" oninput="seekMedia(this.value)">
+            <span id="mediaTime">0:00</span>
+            <button onclick="closeMediaFile()">بستن</button>
+          </div>
+          <div class="stage-bottom" id="stageBottom">
+            <button onclick="zoomStep(-0.15)">➖</button>
+            <span id="zoomLabel">100%</span>
+            <button onclick="zoomStep(0.15)">➕</button>
+            <button onclick="resetZoom()">100%</button>
+            <button id="panBtn" onclick="togglePan()">✋ جابجایی</button>
+            <button onclick="prevPage()">◀ قبلی</button>
+            <span id="pageLabel">1/1</span>
+            <button onclick="nextPage()">بعدی ▶</button>
+          </div>
+          <div id="studentPollOverlay" class="poll-overlay hidden"><div class="poll-card" id="studentPollCard"></div></div>
+          <div id="teacherPollOverlay" class="poll-overlay hidden"><div class="poll-card" id="teacherPollCard"></div></div>
+          <div id="studentExamOverlay" class="exam-overlay hidden"><div class="exam-card" id="studentExamCard"></div></div>
+          <div id="studentWaitingOverlay" class="waiting-overlay hidden">
+            <div class="waiting-card"><div class="waiting-spinner">⏳</div><h3>در انتظار ورود ارائه‌دهنده به جلسه...</h3><p>جلسه به محض ورود ارائه‌دهنده به‌صورت خودکار آغاز می‌شود.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside id="rightSidebar" class="right-sidebar">
+        <div class="sidebar-mobile-head"><span>پنل جلسه، کاربران و چت</span><button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)">✖ بستن</button></div>
+        <button id="restoreTeacherBoxBtn" class="teacher-box-restore hidden" onclick="showTeacherBox()">👁️ نمایش کادر ارائه‌دهنده</button>
+        <div id="sidebarVideoBox" class="sidebar-video-box">
+          <button class="teacher-box-close" title="پنهان کردن کادر ارائه‌دهنده" onclick="hideTeacherBox()">×</button>
+          <button class="teacher-box-enlarge" title="بزرگ‌نمایی تصویر ارائه‌دهنده" onclick="openEnlargedTeacher()">⛶</button>
+          <video id="sidebarTeacherVideo" playsinline autoplay muted></video>
+          <div class="sv-placeholder" id="svPlaceholder"><div class="sv-avatar" id="svAvatar">ع</div><div style="font-size:10px;font-weight:700" id="svRoleText">فضای ارائه‌دهنده</div></div>
+          <div class="sv-role-badge" id="svRoleBadge">ارائه‌دهنده</div>
+          <div class="sv-name" id="svName">ارائه‌دهنده</div>
+        </div>
+        <div class="side-users-panel">
+          <div class="panel-head"><span>شرکت‌کنندگان (<span id="peopleCount">1</span>)</span><span style="font-size:8.5px;color:#64748b">مدیریت ارائه‌دهنده</span></div>
+          <div id="participantsList" class="participants-scroll"></div>
+        </div>
+        <div class="side-chat-panel">
+          <div class="chat-head"><span>چت جلسه</span><div class="chat-head-btns"><button id="lockChatBtn" class="mini-btn host-only" onclick="toggleChatLock()">🔒 قفل</button><button id="clearChatBtn" class="mini-btn danger host-only" onclick="clearChatForAll()">🗑️ پاک</button></div></div>
+          <div id="chatMessages" class="chat-list"></div>
+          <div id="replyBar" class="reply-bar hidden"><span id="replyText"></span><button onclick="cancelReply()">✖</button></div>
+          <div id="chatLockedBanner" class="chat-locked-banner hidden">چت توسط ارائه‌دهنده قفل شده است.</div>
+          <div class="chat-box" id="chatInputArea"><input id="chatInput" type="text" placeholder="پیام خود را بنویسید..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()"><svg style="width:14px;height:14px"><use href="#i-chat"></use></svg></button></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bottom-dock-wrap">
+      <div class="bottom-dock" id="bottomDock">
+        <button id="micBtn" class="dock-btn active" onclick="toggleMic()"><svg><use href="#i-mic"></use></svg><span>میکروفن</span></button>
+        <button id="handBtn" class="dock-btn" onclick="raiseHand()"><svg><use href="#i-hand"></use></svg><span>درخواست صحبت</span></button>
+        <button id="chatBtn" class="dock-btn" onclick="openChatTab()"><svg><use href="#i-chat"></use></svg><span>چت</span></button>
+        <button id="lowDataBtn" class="dock-btn" onclick="toggleLowData()"><svg><use href="#i-leaf"></use></svg><span>کم مصرف</span></button>
+        <button id="camBtn" class="dock-btn host-tool" onclick="toggleCamera()"><svg><use href="#i-video"></use></svg><span>دوربین</span></button>
+        <button id="screenBtn" class="dock-btn host-tool" onclick="openScreenShare()"><svg><use href="#i-screen"></use></svg><span>اشتراک صفحه</span></button>
+        <button id="uploadBtn" class="dock-btn host-tool" onclick="openFilePicker()"><svg><use href="#i-upload"></use></svg><span>فایل/ویدئو</span></button>
+        <button id="boardBtn" class="dock-btn host-tool" onclick="openWhiteboard()"><svg><use href="#i-board"></use></svg><span>وایت‌برد</span></button>
+        <button id="pollBtn" class="dock-btn host-tool" onclick="openPollModal()"><svg><use href="#i-poll"></use></svg><span>نظرسنجی</span></button>
+        <button id="examBtn" class="dock-btn host-tool" onclick="openExamModal()"><svg><use href="#i-exam"></use></svg><span>آزمون</span></button>
+        <button id="recordBtn" class="dock-btn host-tool" onclick="toggleRecording()"><svg><use href="#i-record"></use></svg><span>ضبط جلسه</span></button>
+        <button id="leaveDockBtn" class="dock-btn danger" onclick="leaveMeeting()"><svg><use href="#i-close"></use></svg><span>خروج</span></button>
+        <input id="filePicker" type="file" class="hidden" accept=".pdf,.ppt,.pptx,image/*,video/*,audio/*,.txt,.csv,.md" onchange="onFilePicked(event)">
+        <input id="wbImagePicker" type="file" accept="image/*" class="hidden" onchange="onWbImagePicked(event)">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Hidden media elements -->
+<div style="display:none">
+  <video id="localVideo" muted playsinline autoplay></video>
+  <video id="mediaVideo" playsinline></video>
+  <audio id="mediaAudio"></audio>
+  <video id="screenVideo" muted playsinline autoplay></video>
+  <audio id="hostAudioEl" autoplay playsinline></audio>
+  <div id="peerAudioContainer"></div>
+</div>
+
+<!-- Modals -->
+<div id="inviteModal" class="modal-bg hidden" onclick="modalBack(event,'inviteModal')">
+  <div class="modal"><div class="modal-head"><h2>لینک کوتاه دعوت شرکت‌کنندگان</h2><button class="close" onclick="closeModal('inviteModal')">×</button></div><div class="modal-body">
+    <p style="font-size:11.5px;color:#475569;margin:0 0 6px">لینک پایدار جلسه:</p>
+    <textarea id="inviteLinkText" class="field ltr" style="height:60px;padding:7px;font-size:11.5px;resize:none" readonly></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn green" style="flex:1" onclick="copyInvite()">📋 کپی لینک</button><button class="btn secondary" style="flex:1" onclick="shareInvite()">📤 اشتراک‌گذاری</button></div>
+    <p id="inviteNote" style="font-size:11px;color:#0369a1;margin:8px 0 0;text-align:center;font-weight:700"></p>
+  </div></div>
+</div>
+<div id="hostLoginModal" class="modal-bg hidden" onclick="modalBack(event,'hostLoginModal')">
+  <div class="modal"><div class="modal-head"><h2>ورود ارائه‌دهنده / مدیر</h2><button class="close" onclick="closeModal('hostLoginModal')">×</button></div><div class="modal-body">
+    <label class="label">نام کاربری</label><input id="hostUser" class="field ltr" placeholder="نام کاربری" autocomplete="off">
+    <label class="label">رمز عبور</label><input id="hostPass" type="password" class="field ltr" placeholder="رمز عبور" autocomplete="new-password">
+    <button class="btn block" style="margin-top:10px" onclick="verifyHostLogin()">ورود</button>
+  </div></div>
+</div>
+<div id="presenterModal" class="modal-bg hidden" onclick="modalBack(event,'presenterModal')">
+  <div class="modal"><div class="modal-head"><h2>ایجاد / ورود به جلسه ثابت</h2><button class="close" onclick="closeModal('presenterModal')">×</button></div><div class="modal-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#dcfce7;border:1px solid #86efac;color:#166534;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:800;margin-bottom:8px"><span id="hostWelcomeText">ارائه‌دهنده</span><button id="adminPanelBtn" class="btn small secondary hidden" onclick="openAdminModal()">مدیریت همکاران</button></div>
+    <label class="label">عنوان جلسه</label><input id="presenterTitle" class="field" value="جلسه آموزشی">
+    <div class="two"><div><label class="label">نام ارائه‌دهنده</label><input id="presenterName" class="field"></div><div><label class="label">کد ثابت جلسه</label><input id="meetingCode" class="field ltr" readonly></div></div>
+    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn secondary small" style="flex:1" onclick="copyHostLink()">🔗 لینک ورود ارائه‌دهنده</button><button class="btn secondary small" style="flex:1" onclick="copyJoinLink()">🔗 لینک شرکت‌کنندگان</button></div>
+    <button class="btn block" style="margin-top:10px" onclick="startPresenter()">ادامه (تنظیمات ورود)</button>
+  </div></div>
+</div>
+<div id="adminModal" class="modal-bg hidden" onclick="modalBack(event,'adminModal')">
+  <div class="modal" style="width:min(100%,520px)"><div class="modal-head"><h2>مدیریت همکاران (لینک پایدار + اعتبار)</h2><button class="close" onclick="closeModal('adminModal')">×</button></div><div class="modal-body">
+    <label class="label">نام همکار</label><input id="newColName" class="field">
+    <div class="two"><div><label class="label">نام کاربری</label><input id="newColUser" class="field ltr"></div><div><label class="label">رمز عبور</label><input id="newColPass" class="field ltr"></div></div>
+    <div class="two"><div><label class="label">زمان شروع (اختیاری)</label><input id="newColStart" type="datetime-local" class="field ltr"></div><div><label class="label">مدت اعتبار</label><select id="newColHours" class="field"><option value="24">۲۴ ساعت</option><option value="72" selected>۳ روز</option><option value="168">۱ هفته</option><option value="720">۱ ماه</option></select></div></div>
+    <button class="btn green block" style="margin-top:10px" onclick="addColleague()">افزودن همکار</button>
+    <div id="colleaguesList" style="margin-top:10px"></div>
+    <button class="btn secondary block" style="margin-top:8px" onclick="closeModal('adminModal')">بستن</button>
+  </div></div>
+</div>
+<div id="participantModal" class="modal-bg hidden" onclick="modalBack(event,'participantModal')">
+  <div class="modal"><div class="modal-head"><h2>ورود شرکت‌کننده به جلسه</h2><button class="close" onclick="closeModal('participantModal')">×</button></div><div class="modal-body">
+    <label class="label">نام و نام خانوادگی</label><input id="participantName" class="field" placeholder="مثلاً: احسان">
+    <div id="manualCodeBox"><label class="label">کد جلسه</label><input id="participantCode" class="field ltr" placeholder="کد جلسه"></div>
+    <button class="btn green block" style="margin-top:10px" onclick="startParticipant()">ادامه (تنظیمات ورود)</button>
+  </div></div>
+</div>
+<div id="prejoinModal" class="modal-bg hidden">
+  <div class="modal" style="width:min(100%,420px)"><div class="modal-head"><h2>تنظیمات ورود به جلسه</h2><button class="close" onclick="cancelPrejoin()">×</button></div><div class="modal-body">
+    <div style="position:relative;width:100%;height:170px;background:#0f172a;border-radius:12px;overflow:hidden;margin-bottom:10px"><video id="prejoinVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video><div id="prejoinPlaceholder" style="position:absolute;inset:0;display:grid;place-items:center;color:#cbd5e1;font-size:11.5px">دوربین خاموش است</div></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:12px"><button id="preMicBtn" class="dock-btn active" onclick="togglePreMic()"><svg><use href="#i-mic"></use></svg><span>میکروفن</span></button><button id="preCamBtn" class="dock-btn active" onclick="togglePreCam()"><svg><use href="#i-video"></use></svg><span>دوربین</span></button></div>
+    <button class="btn green block" style="height:44px;font-size:14px" onclick="joinMeetingNow()">ورود به جلسه</button>
+    <p id="prejoinStatus" style="text-align:center;font-size:10.5px;color:#64748b;margin:8px 0 0;font-weight:600"></p>
+  </div></div>
+</div>
+<div id="pollModal" class="modal-bg hidden" onclick="modalBack(event,'pollModal')">
+  <div class="modal"><div class="modal-head"><h2>ایجاد نظرسنجی سریع</h2><button class="close" onclick="closeModal('pollModal')">×</button></div><div class="modal-body">
+    <label class="label">سؤال نظرسنجی</label><input id="pollQ" class="field">
+    <label class="label">گزینه ۱</label><input id="pollO1" class="field"><label class="label">گزینه ۲</label><input id="pollO2" class="field">
+    <label class="label">گزینه ۳ (اختیاری)</label><input id="pollO3" class="field"><label class="label">گزینه ۴ (اختیاری)</label><input id="pollO4" class="field">
+    <button class="btn green block" style="margin-top:10px" onclick="launchPoll()">ارسال نظرسنجی</button>
+  </div></div>
+</div>
+<div id="examModal" class="modal-bg hidden" onclick="modalBack(event,'examModal')">
+  <div class="modal" style="width:min(100%,540px)"><div class="modal-head"><h2>ایجاد آزمون آنلاین</h2><button class="close" onclick="closeModal('examModal')">×</button></div><div class="modal-body">
+    <label class="label">عنوان آزمون</label><input id="examTitle" class="field">
+    <label class="label">حالت نمایش</label><select id="examMode" class="field"><option value="all" selected>تجمیعی (همه سوالات یکجا)</option><option value="step">تک به تک (مرحله‌ای)</option></select>
+    <div id="examQuestions" style="margin-top:8px"></div>
+    <button class="btn secondary block" style="margin-top:6px" onclick="addExamQ()">+ افزودن سؤال</button>
+    <button class="btn green block" style="margin-top:8px" onclick="previewExam()">پیش‌نمایش و تأیید ارسال</button>
+  </div></div>
+</div>
+<div id="confirmExamModal" class="modal-bg hidden" onclick="modalBack(event,'confirmExamModal')">
+  <div class="modal" style="width:min(100%,500px)"><div class="modal-head"><h2>تأیید آزمون</h2><button class="close" onclick="closeModal('confirmExamModal')">×</button></div><div class="modal-body"><div id="examPreview" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px;font-size:11.5px;line-height:1.8"></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn green" style="flex:1" onclick="broadcastExam()">✅ تأیید و ارسال</button><button class="btn secondary" onclick="closeModal('confirmExamModal')">بازگشت</button></div></div></div>
+</div>
+<div id="reportsModal" class="modal-bg hidden" onclick="modalBack(event,'reportsModal')">
+  <div class="modal" style="width:min(100%,600px)"><div class="modal-head"><h2>گزارش‌های جلسه</h2><button class="close" onclick="closeModal('reportsModal')">×</button></div><div class="modal-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn green small" style="flex:1" onclick="downloadAttendanceCSV()">💾 حضور و غیاب</button><button class="btn small" style="flex:1" onclick="downloadExamCSV()">💾 نتایج آزمون</button></div>
+    <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">حضور و غیاب</div><div id="attendanceWrap" style="max-height:160px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:4px;margin-bottom:8px"></div>
+    <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">نتایج آزمون: <span id="examStatus" style="font-weight:600;color:#475569">آزمونی برگزار نشده است.</span></div><div id="examResultsWrap" style="max-height:160px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:4px"></div>
+    <button class="btn secondary block" style="margin-top:8px" onclick="closeModal('reportsModal')">بستن</button>
+  </div></div>
+</div>
+<div id="layoutModal" class="modal-bg hidden" onclick="modalBack(event,'layoutModal')">
+  <div class="modal"><div class="modal-head"><h2>چینش دکمه‌ها</h2><button class="close" onclick="closeModal('layoutModal')">×</button></div><div class="modal-body"><div id="dockCustomizer"></div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn secondary block" onclick="resetDock()">پیش‌فرض</button><button class="btn block" onclick="closeModal('layoutModal')">بستن</button></div></div></div>
+</div>
+<div id="recordingModal" class="modal-bg hidden" onclick="modalBack(event,'recordingModal')">
+  <div class="modal" style="width:min(100%,500px)"><div class="modal-head"><h2>فیلم ضبط‌شده جلسه</h2><button class="close" onclick="closeModal('recordingModal')">×</button></div><div class="modal-body">
+    <video id="recordedPreview" controls playsinline style="width:100%;max-height:220px;border-radius:10px;background:#000;margin-bottom:8px"></video>
+    <p id="recordedMeta" style="font-size:11.5px;font-weight:700;color:#0369a1;text-align:center;margin:0 0 10px"></p>
+    <div style="display:flex;gap:6px"><a id="downloadRecorded" class="btn green block" style="text-decoration:none" download="Meeting.webm">دانلود فیلم</a><button class="btn secondary" onclick="closeModal('recordingModal')">بستن</button></div>
+  </div></div>
+</div>
+<div id="enlargeTeacherModal" class="modal-bg hidden" onclick="modalBack(event,'enlargeTeacherModal')">
+  <div class="modal"><div class="modal-head"><h2>نمایش بزرگ تصویر ارائه‌دهنده</h2><button class="close" onclick="closeModal('enlargeTeacherModal')">×</button></div><video id="enlargedTeacherVideo" playsinline autoplay muted></video></div>
+</div>
+
+<div id="goodbyeScreen" class="goodbye-screen hidden"><div class="goodbye-card"><div style="width:56px;height:56px;border-radius:50%;background:#e0f2fe;color:#0284c7;display:grid;place-items:center;margin:0 auto"><svg style="width:26px;height:26px"><use href="#i-lock"></use></svg></div><h2 id="goodbyeTitle">از جلسه خارج شدید</h2><p id="goodbyeDesc">ارتباط شما با جلسه قطع شد.</p><div class="goodbye-warning">برای ورود مجدد، لینک دعوت را دوباره باز کنید.</div></div></div>
+<div id="endedScreen" class="ended-screen hidden"><div class="goodbye-card" style="border-color:#fca5a5"><div style="width:60px;height:60px;border-radius:50%;background:#fee2e2;color:#dc2626;display:grid;place-items:center;margin:0 auto;font-size:28px">⏹</div><h2 style="color:#991b1b">رویداد به اتمام رسیده است</h2><p>این جلسه توسط ارائه‌دهنده پایان یافته و امکان بازگشت وجود ندارد.</p><div class="goodbye-warning" style="background:#fee2e2;border-color:#fecaca;color:#991b1b">برای جلسه جدید لینک جدید دریافت کنید.</div></div></div>
+<div id="toastWrap" class="toast-wrap"></div>
+
+<script>
+"use strict";
+/* ========== Utilities ========== */
+const $=id=>document.getElementById(id);
+const ADMIN_USER=String.fromCharCode(89,111,117,115,101,102,122,97,100,101,104,53,48);
+const ADMIN_PASS=String.fromCharCode(89,111,117,115,101,102,122,97,100,101,104,49,52,48,52);
+const ADMIN_NAME="عبدالرسول یوسف‌زاده";
+const KEY_COL="om_colleagues_v10", KEY_DOCK="om_dock_v10", ADMIN_ROOM="admin-meeting";
+const isMobile=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<=860;
+const safe=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML;};
+const initials=n=>{const p=String(n||"ک").trim().split(/\s+/);return (p[0]?.[0]||"ک")+(p[1]?.[0]||"");};
+const randCode=()=>Math.random().toString(36).slice(2,7);
+const cleanCode=c=>String(c||"").trim().replace(/[^a-zA-Z0-9_-]/g,"").toLowerCase();
+const fmtTime=ts=>ts?new Date(ts).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"-";
+function toast(t,type=""){const e=document.createElement("div");e.className="toast "+type;e.textContent=t;$("toastWrap").appendChild(e);setTimeout(()=>{e.style.opacity="0";setTimeout(()=>e.remove(),200);},3600);}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+const PALETTE=[["#e0f2fe","#7dd3fc","#0c4a6e","#0284c7"],["#dcfce7","#86efac","#166534","#16a34a"],["#fef3c7","#fcd34d","#92400e","#d97706"],["#fce7f3","#f9a8d4","#9d174d","#db2777"],["#ede9fe","#c4b5fd","#5b21b6","#7c3aed"],["#ffedd5","#fdba74","#9a3412","#ea580c"],["#cffafe","#67e8f9","#155e75","#0891b2"]];
+function palFor(name){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%PALETTE.length;return PALETTE[Math.abs(h)%PALETTE.length];}
+function chime(){try{const AC=window.AudioContext||window.webkitAudioContext;const c=new AC();[660,784].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.32);});}catch(e){}}
+function modalBack(e,id){if(e.target===e.currentTarget)$(id).classList.add("hidden");}
+function closeModal(id){$(id).classList.add("hidden");}
+
+/* ========== State ========== */
+const S={
+  role:"presenter", promoted:false, perms:{file:false,board:false,screen:false},
+  name:"", room:"", title:"جلسه مجازی", hostId:"", hostName:"ارائه‌دهنده", hostMicOn:true,
+  myId:"p_"+Math.random().toString(36).slice(2,9), authed:false, isAdmin:false, authUser:"", authName:"",
+  startedAt:0, timerInt:null, hbInt:null, renderInt:null, fallbackInt:null, guestInt:null,
+  localStream:null, preStream:null, micOn:false, camOn:false, lowData:false,
+  screenStream:null, screenVideo:null,
+  mediaVideo:null, mediaAudio:null, mediaPlaying:false, mediaType:"", mediaName:"",
+  mode:"welcome", // welcome | file | wb | screen | none
+  fileImg:null, pdfDoc:null, pdfPage:1, pdfCanvas:null, textPages:[], textPage:1, textCanvas:null,
+  zoom:1, panX:0, panY:0, panMode:false,
+  annMode:"off", annStrokes:[], fileTexts:[],
+  wbItems:[], wbTool:"pen", wbSelected:-1, wbDrag:null,
+  chatLocked:false, chatHistory:[], replyTo:null,
+  peers:new Map(), pcs:new Map(), peerAudioEls:new Map(), peerAnalysers:new Map(),
+  audioCtx:null, hostCapBus:null, hostMixDest:null, hostMixTrack:null, micGain:null, mediaGain:null,
+  recBus:null, recDest:null, mqttAudioGain:null,
+  stageCanvas:null, stageCtx:null, stageVideoTrack:null, stageStream:null,
+  frameCanvas:null, frameCtx:null, recording:false, recorder:null, recChunks:[], recCanvas:null, recCtx:null, recInt:null,
+  attendance:[], activePoll:null, activeExam:null, studentExam:null, studentStep:0, studentAnswers:[], examSubs:new Map(),
+  mqttPool:[], mqttConnectedCount:0, seenIds:new Set(),
+  lastHostSeen:0, waiting:false, ended:false, guestShow:false, guestImg:null, guestLastTs:0,
+  audioMode:"mqtt", webrtcAudioOk:false, webrtcVideoOk:false,
+  nextPlay:{}, speaking:new Set(), micBusy:false, connectedOnce:false
+};
+
+/* ========== Mini MQTT over WebSocket ========== */
+class MiniMqtt{
+  constructor(url,cid,onMsg,onStatus){this.url=url;this.cid=cid;this.onMsg=onMsg;this.onStatus=onStatus;this.ws=null;this.connected=false;this.subs=new Set();this.ping=null;this.msgId=1;this.enc=new TextEncoder();this.dec=new TextDecoder();}
+  connect(){
+    try{
+      this.ws=new WebSocket(this.url,"mqtt");
+      this.ws.binaryType="arraybuffer";
+      this.ws.onopen=()=>this.sendConnect();
+      this.ws.onmessage=e=>this.handle(e.data);
+      this.ws.onclose=()=>{this.connected=false;this.onStatus(false);clearInterval(this.ping);setTimeout(()=>this.connect(),3000);};
+      this.ws.onerror=()=>{try{this.ws.close();}catch(e){}};
+    }catch(e){setTimeout(()=>this.connect(),3000);}
+  }
+  send(u8){if(this.ws&&this.ws.readyState===1)this.ws.send(u8);}
+  encLen(len){const o=[];do{let d=len%128;len=Math.floor(len/128);if(len>0)d|=128;o.push(d);}while(len>0);return o;}
+  sendConnect(){
+    const p=this.enc.encode("MQTT"),c=this.enc.encode(this.cid);
+    const body=[...p,4,2,0,30,...this.encLen(c.length),...c];
+    this.send(new Uint8Array([0x10,...this.encLen(body.length),...body]));
+  }
+  sub(topic){this.subs.add(topic);if(this.connected)this.subNow(topic);}
+  subNow(topic){
+    const id=this.msgId++&0xFFFF;const t=this.enc.encode(topic);
+    const body=[(id>>8)&255,id&255,...this.encLen(t.length),...t,0];
+    this.send(new Uint8Array([0x82,...this.encLen(body.length),...body]));
+  }
+  pub(topic,str){
+    if(!this.connected)return;
+    const t=this.enc.encode(topic),p=this.enc.encode(str);
+    const body=[...this.encLen(t.length),...t,...p];
+    this.send(new Uint8Array([0x30,...this.encLen(body.length),...body]));
+  }
+  handle(data){
+    const u=new Uint8Array(data);if(!u.length)return;
+    const type=u[0]>>4;let idx=1,rem=0,mul=1;
+    while(true){const b=u[idx++];rem+=(b&127)*mul;if(!(b&128))break;mul*=128;if(idx>=u.length)return;}
+    const end=idx+rem;
+    if(type===2){this.connected=true;this.onStatus(true);this.subs.forEach(t=>this.subNow(t));clearInterval(this.ping);this.ping=setInterval(()=>this.send(new Uint8Array([0xC0,0])),20000);return;}
+    if(type===3){
+      let p=idx;const tl=(u[p]<<8)|u[p+1];p+=2;
+      const topic=this.dec.decode(u.slice(p,p+tl));p+=tl;
+      const payload=this.dec.decode(u.slice(p,end));
+      this.onMsg(topic,payload);
+    }
+  }
+}
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io/mqtt"];
+const topicSub=sub=>`om14/${S.room}/${sub}`;
+function initMqtt(){
+  S.mqttPool=[];
+  BROKERS.forEach((url,i)=>{
+    const m=new MiniMqtt(url,S.myId+"_"+i,(t,p)=>onMqtt(t,p),(ok)=>{
+      if(ok)S.mqttConnectedCount++;
+      const pill=$("connStatusPill");
+      if(S.mqttConnectedCount>0){pill.textContent="● متصل";pill.style.background="#dcfce7";pill.style.color="#166534";}
+      if(ok&&S.role==="presenter"){
+        mqttPub("sig",{type:"host_present",name:S.name,mic:S.micOn});
+        sendStateSync();
+      }
+    });
+    m.sub(topicSub("#"));
+    m.connect();
+    S.mqttPool.push(m);
+  });
+}
+function mqttPub(sub,obj){
+  if(!obj.uid)obj.uid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  obj.from=S.myId;
+  const str=JSON.stringify(obj);
+  S.mqttPool.forEach(m=>m.pub(topicSub(sub),str));
+}
+function onMqtt(topic,payload){
+  try{
+    const msg=JSON.parse(payload);
+    if(msg.from===S.myId)return;
+    if(msg.uid){if(S.seenIds.has(msg.uid))return;S.seenIds.add(msg.uid);if(S.seenIds.size>800)S.seenIds.clear();}
+    if(msg.target&&msg.target!==S.myId)return;
+    handleMsg(topic.split("/").pop(),msg);
+  }catch(e){}
+}
+
+/* ========== Audio Engine ========== */
+function ensureAudio(){
+  if(!S.audioCtx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    S.audioCtx=new AC();
+    S.hostCapBus=S.audioCtx.createGain();
+    S.hostMixDest=S.audioCtx.createMediaStreamDestination();
+    S.hostCapBus.connect(S.hostMixDest);
+    S.recBus=S.audioCtx.createGain();
+    S.recDest=S.audioCtx.createMediaStreamDestination();
+    S.recBus.connect(S.recDest);
+    S.mqttAudioGain=S.audioCtx.createGain();
+    S.mqttAudioGain.connect(S.audioCtx.destination);
+    S.mqttAudioGain.connect(S.recBus);
+    S.recBus.connect(S.audioCtx.destination);
+  }
+  if(S.audioCtx.state==="suspended")S.audioCtx.resume().catch(()=>{});
+  return S.audioCtx;
+}
+function connectMicToEngine(stream){
+  ensureAudio();
+  if(!stream||!stream.getAudioTracks().length)return;
+  try{
+    const src=S.audioCtx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
+    S.micGain=S.audioCtx.createGain();
+    S.micGain.gain.value=1;
+    src.connect(S.micGain);
+    if(S.role==="presenter"){
+      S.micGain.connect(S.hostCapBus);
+      S.micGain.connect(S.recBus);
+      // capture for MQTT fallback
+      startCapture(S.micGain,"host");
+    } else {
+      S.micGain.connect(S.recBus); // not broadcast to self; participant sends MQTT/WebRTC separately
+      startCapture(S.micGain,"student");
+    }
+    makeAnalyser(stream,S.myId);
+  }catch(e){}
+}
+function connectMediaElToEngine(el){
+  ensureAudio();
+  if(!el)return;
+  try{
+    if(!el._srcNode){
+      el._srcNode=S.audioCtx.createMediaElementSource(el);
+      el._srcNode.connect(S.audioCtx.destination);
+      el._srcNode.connect(S.hostCapBus);
+      el._srcNode.connect(S.recBus);
+    }
+  }catch(e){}
+}
+function connectPeerAudioToRec(stream,pid){
+  ensureAudio();
+  try{
+    const src=S.audioCtx.createMediaStreamSource(stream);
+    src.connect(S.recBus);
+    makeAnalyser(stream,pid);
+  }catch(e){}
+}
+const analysers=new Map();
+function makeAnalyser(stream,key){
+  ensureAudio();
+  try{
+    if(analysers.has(key))return;
+    const src=S.audioCtx.createMediaStreamSource(stream);
+    const an=S.audioCtx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.5;
+    src.connect(an);analysers.set(key,an);
+  }catch(e){}
+}
+setInterval(()=>{
+  if(!S.audioCtx)return;
+  let any=false;
+  analysers.forEach((an,key)=>{
+    const arr=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(arr);
+    let sum=0;for(let i=0;i<arr.length;i++)sum+=arr[i];
+    const avg=sum/arr.length;
+    if(avg>18){S.speaking.add(key);}else{S.speaking.delete(key);}
+  });
+  // render participant list occasionally if speaking changes
+  const now=Date.now();
+  if(now-(S._lastSpeakRender||0)>350){S._lastSpeakRender=now;renderParticipants();}
+},180);
+
+/* MQTT audio capture 8kHz 8-bit */
+function startCapture(sourceNode,who){
+  ensureAudio();
+  try{
+    const proc=S.audioCtx.createScriptProcessor(2048,1,1);
+    let acc=[];const ratio=S.audioCtx.sampleRate/8000;let pos=0;
+    proc.onaudioprocess=e=>{
+      const inp=e.inputBuffer.getChannelData(0);
+      for(let i=0;i<inp.length;i++){
+        if(pos>=ratio){pos-=ratio;const s=Math.max(-1,Math.min(1,inp[i]));acc.push(Math.floor((s*.5+.5)*255));}
+        pos++;
+      }
+      if(acc.length>=1700){
+        if(S.role==="presenter"){
+          if(S.anyPeerMqttAudio()){
+            const u8=new Uint8Array(acc);acc=[];
+            const b64=btoa(String.fromCharCode.apply(null,u8));
+            mqttPub("audio",{fromWho:"host",data:b64});
+          } else acc=[];
+        } else {
+          if(S.audioMode==="mqtt"&&S.micOn){
+            const u8=new Uint8Array(acc);acc=[];
+            const b64=btoa(String.fromCharCode.apply(null,u8));
+            mqttPub("audio",{fromWho:S.myId,name:S.name,data:b64});
+          } else acc=[];
+        }
+      }
+    };
+    sourceNode.connect(proc);
+    const z=S.audioCtx.createGain();z.gain.value=0;proc.connect(z);z.connect(S.audioCtx.destination);
+  }catch(e){}
+}
+S.anyPeerMqttAudio=function(){
+  for(const p of S.peers.values()){if(!p.webrtcAudioOk)return true;}
+  return S.peers.size===0;
+};
+function playMqttAudio(fromWho,b64){
+  ensureAudio();
+  if(fromWho==="host"){
+    if(S.role==="presenter")return;
+    if(S.webrtcAudioOk)return;
+  } else {
+    if(S.role==="participant")return;
+    const e=S.peers.get(fromWho);if(e&&e.webrtcAudioOk)return;
+  }
+  try{
+    const bin=atob(b64);const u=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const f=new Float32Array(u.length);
+    for(let i=0;i<u.length;i++)f[i]=(u[i]-128)/128;
+    const buf=S.audioCtx.createBuffer(1,f.length,8000);buf.copyToChannel(f,0);
+    const src=S.audioCtx.createBufferSource();src.buffer=buf;src.connect(S.mqttAudioGain);
+    const now=S.audioCtx.currentTime;let t=S.nextPlay[fromWho]||now+.03;if(t<now)t=now+.03;
+    src.start(t);S.nextPlay[fromWho]=t+buf.duration;
+    S.speaking.add(fromWho==="host"?(S.hostId||"host"):fromWho);
+    setTimeout(()=>{S.speaking.delete(fromWho==="host"?(S.hostId||"host"):fromWho);},350);
+  }catch(e){}
+}
+
+/* ========== Stage Rendering ========== */
+function initStage(){
+  S.stageCanvas=$("stageCanvas");S.stageCtx=S.stageCanvas.getContext("2d");
+  S.frameCanvas=document.createElement("canvas");S.frameCanvas.width=640;S.frameCanvas.height=360;S.frameCtx=S.frameCanvas.getContext("2d");
+  if(S.role==="presenter"){
+    S.stageStream=S.stageCanvas.captureStream(12);
+    S.stageVideoTrack=S.stageStream.getVideoTracks()[0];
+    $("interactCanvas").classList.remove("hidden");
+    setupInteract();
+  }
+  resizeStageBox();
+}
+function resizeStageBox(){
+  const parent=$("stageArea"),box=$("stageBox");if(!parent||!box)return;
+  const r=parent.getBoundingClientRect();const w=Math.min(r.width,r.height*16/9);const h=w*9/16;
+  box.style.width=w+"px";box.style.height=h+"px";
+}
+window.addEventListener("resize",()=>{resizeStageBox();});
+function drawWelcome(ctx){
+  const g=ctx.createLinearGradient(0,0,960,540);g.addColorStop(0,"#38bdf8");g.addColorStop(.45,"#bae6fd");g.addColorStop(.8,"#f0abfc");g.addColorStop(1,"#fef3c7");ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+  [[160,110,68],[780,120,72],[240,430,80],[720,420,76],[480,95,56]].forEach(([x,y,r])=>{ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x-40,y+15,r*.7,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x+40,y+12,r*.68,0,Math.PI*2);ctx.fill();});
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.strokeStyle="rgba(125,211,252,.95)";ctx.lineWidth=3;rr(ctx,220,175,520,190,28);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#0c4a6e";ctx.font="900 54px Vazirmatn,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("خوش آمدید",480,270);
+}
+function drawContain(ctx,media,x,y,w,h){
+  const mw=media.videoWidth||media.naturalWidth||media.width,mh=media.videoHeight||media.naturalHeight||media.height;if(!mw||!mh)return;
+  const sc=Math.min(w/mw,h/mh);const dw=mw*sc,dh=mh*sc;ctx.drawImage(media,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+}
+function drawStage(){
+  const ctx=S.stageCtx;if(!ctx)return;const W=960,H=540;
+  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
+  if(S.mode==="welcome"){drawWelcome(ctx);}
+  else if(S.mode==="wb"){ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);drawWb(ctx);}
+  else if(S.mode==="screen"&&S.screenVideo&&S.screenVideo.readyState>=2){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);drawContain(ctx,S.screenVideo,0,0,W,H);
+  }
+  else if(S.mode==="file"){
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.translate(W/2+S.panX,H/2+S.panY);ctx.scale(S.zoom,S.zoom);ctx.translate(-W/2,-H/2);
+    if(S.mediaType==="image"&&S.fileImg&&S.fileImg.complete) drawContain(ctx,S.fileImg,0,0,W,H);
+    else if(S.mediaType==="pdf"&&S.pdfCanvas) drawContain(ctx,S.pdfCanvas,0,0,W,H);
+    else if(S.mediaType==="text"&&S.textCanvas) drawContain(ctx,S.textCanvas,0,0,W,H);
+    else if(S.mediaType==="video"&&S.mediaVideo&&S.mediaVideo.readyState>=2) drawContain(ctx,S.mediaVideo,0,0,W,H);
+    else if(S.mediaType==="audio"&&S.mediaAudio){drawAudioVisualizer(ctx);}
+    else {ctx.fillStyle="#0284c7";ctx.font="bold 26px Vazirmatn";ctx.textAlign="center";ctx.fillText(S.mediaName||"فایل",W/2,H/2);}
+    ctx.restore();
+    // annotations
+    ctx.save();S.annStrokes.forEach(s=>{ctx.globalAlpha=s.alpha??1;ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==="highlighter"?18:4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(s.x1*W,s.y1*H);ctx.lineTo(s.x2*W,s.y2*H);ctx.stroke();});ctx.restore();
+    // texts
+    ctx.save();S.fileTexts.forEach(t=>{ctx.font=`900 ${t.fontSize||24}px ${t.font||"Vazirmatn"},sans-serif`;ctx.fillStyle=t.color||"#0f172a";ctx.textAlign="right";ctx.textBaseline="top";ctx.fillText(t.text,t.x*W,t.y*H);ctx.restore;});
+    ctx.restore();
+  }
+  // guest approved file overlay
+  if(S.guestShow&&S.guestImg){
+    ctx.save();ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);drawContain(ctx,S.guestImg,0,0,W,H);ctx.restore();
+  }
+  // camera PiP
+  if(S.role==="presenter"&&S.camOn&&$("localVideo").readyState>=2){
+    const v=$("localVideo"),pw=180,ph=101,px=14,py=H-ph-14;
+    ctx.save();ctx.fillStyle="#0f172a";rr(ctx,px,py,pw,ph,10);ctx.fill();rr(ctx,px,py,pw,ph,10);ctx.clip();drawContain(ctx,v,px,py,pw,ph);ctx.restore();
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;rr(ctx,px,py,pw,ph,10);ctx.stroke();
+  }
+  // top status overlay for host stage? participants get stream; draw small speaking badge top left?
+  if(S.speaking.size){
+    ctx.fillStyle="rgba(15,23,42,.7)";rr(ctx,14,12,170,28,8);ctx.fill();
+    ctx.fillStyle="#86efac";ctx.font="bold 13px Vazirmatn";ctx.textAlign="left";ctx.fillText("🎤 در حال صحبت",24,31);
+  }
+}
+function drawAudioVisualizer(ctx){
+  const t=performance.now()/200;ctx.fillStyle="#0f172a";ctx.fillRect(0,0,960,540);
+  ctx.fillStyle="#38bdf8";ctx.font="bold 24px Vazirmatn";ctx.textAlign="center";ctx.fillText(S.mediaName||"فایل صوتی",480,80);
+  for(let i=0;i<32;i++){
+    const h=30+Math.abs(Math.sin(t+i*.5))*180*(S.mediaAudio&&!S.mediaAudio.paused?1:.2);
+    ctx.fillStyle=i%2?"#0284c7":"#7c3aed";
+    ctx.fillRect(140+i*22,420-h,14,h);
+  }
+}
+function drawWb(ctx){
+  const W=960,H=540;
+  S.wbItems.forEach((it,idx)=>{
+    if(it.type==="stroke"){
+      ctx.save();ctx.globalAlpha=it.alpha??1;ctx.strokeStyle=it.color;ctx.lineWidth=it.width||4;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.beginPath();it.points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.stroke();ctx.restore();
+    } else if(it.type==="text"){
+      const w=it.w||measureWbText(it.text,it.fontSize||28,it.font);
+      ctx.save();ctx.font=`900 ${it.fontSize||28}px ${it.font||"Vazirmatn"},sans-serif`;ctx.fillStyle=it.color||"#0f172a";ctx.textAlign="right";ctx.textBaseline="top";ctx.fillText(it.text,it.x+w,it.y+4);
+      if(idx===S.wbSelected){ctx.strokeStyle="#0284c7";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(it.x,it.y,w,it.h||it.fontSize*1.4);ctx.setLineDash([]);ctx.fillStyle="#0284c7";ctx.fillRect(it.x+w-8,it.y+(it.h||it.fontSize*1.4)-8,12,12);}
+      ctx.restore();
+    } else if(it.type==="image"){
+      if(it.img&&it.img.complete)ctx.drawImage(it.img,it.x,it.y,it.w,it.h);
+      if(idx===S.wbSelected){ctx.save();ctx.strokeStyle="#0284c7";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(it.x,it.y,it.w,it.h);ctx.setLineDash([]);ctx.fillStyle="#0284c7";ctx.fillRect(it.x+it.w-8,it.y+it.h-8,14,14);ctx.restore();}
+    }
+  });
+}
+function measureWbText(t,fs,font){const c=document.createElement("canvas").getContext("2d");c.font=`900 ${fs||28}px ${font||"Vazirmatn"},sans-serif`;return Math.max(60,c.measureText(t).width+18);}
+
+/* Host render loop and frame fallback */
+function startStageLoop(){
+  if(S.renderInt)clearInterval(S.renderInt);
+  S.renderInt=setInterval(()=>{
+    if($("meeting").classList.contains("hidden"))return;
+    if(S.role==="presenter"||S.promoted){
+      drawStage();
+      if(S.role==="presenter"){
+        // reattach newly created media elements
+        if(S.mediaVideo)connectMediaElToEngine(S.mediaVideo);
+        if(S.mediaAudio)connectMediaElToEngine(S.mediaAudio);
+      }
+    } else {
+      // participant: if no video track, fallback img already updated
+    }
+  },90);
+  if(S.fallbackInt)clearInterval(S.fallbackInt);
+  S.fallbackInt=setInterval(()=>{
+    if(S.role!=="presenter")return;
+    if(!S.anyPeerNeedsFallbackFrame())return;
+    const url=captureFrame(640,360,.5);
+    if(url)mqttPub("state",{type:"frame",dataUrl:url,ts:Date.now()});
+  },500);
+}
+S.anyPeerNeedsFallbackFrame=function(){
+  for(const p of S.peers.values()){if(!p.webrtcVideoOk)return true;}
+  return S.peers.size===0;
+};
+function captureFrame(w,h,q){
+  try{
+    const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");
+    ctx.drawImage(S.stageCanvas,0,0,w,h);
+    return c.toDataURL("image/jpeg",q||.5);
+  }catch(e){return "";}
+}
+function sendFrameNow(target){
+  if(S.role!=="presenter")return;
+  const url=captureFrame(640,360,.5);
+  if(url)mqttPub("state",{type:"frame",dataUrl:url,ts:Date.now(),target:target||undefined});
+}
+
+/* ========== File handling ========== */
+function openFilePicker(){$("filePicker").click();}
+function openFileDialog(){$("filePicker").click();}
+let pdfLoader=null;
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(pdfLoader)return pdfLoader;
+  pdfLoader=new Promise((res,rej)=>{
+    const urls=["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js","https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"];
+    let i=0;
+    const next=()=>{
+      if(i>=urls.length){rej(new Error("pdfjs unavailable"));return;}
+      const s=document.createElement("script");s.src=urls[i++];s.async=true;
+      const t=setTimeout(()=>{s.remove();next();},5000);
+      s.onload=()=>{clearTimeout(t);if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";res(window.pdfjsLib);}else next();};
+      s.onerror=()=>{clearTimeout(t);s.remove();next();};
+      document.head.appendChild(s);
+    };
+    next();
+  });
+  return pdfLoader;
+}
+async function onFilePicked(e){
+  const file=e.target.files[0];if(!file)return;e.target.value="";
+  if(S.role!=="presenter"&&!(S.promoted&&S.perms.file)){toast("فقط ارائه‌دهنده یا شرکت‌کننده ارتقایافته اجازه ارسال فایل دارد.","bad");return;}
+  const name=file.name.toLowerCase();
+  S.mediaName=file.name;S.annStrokes=[];S.fileTexts=[];S.zoom=1;S.panX=0;S.panY=0;
+  if(file.type.startsWith("image/")){
+    const url=URL.createObjectURL(file);const img=new Image();
+    img.onload=()=>{S.fileImg=img;S.mediaType="image";S.mode="file";S.wbSelected=-1;sendFrameNow();if(S.promoted)startGuestBroadcast();};
+    img.src=url;return;
+  }
+  if(file.type.startsWith("video/")){
+    if(S.mediaVideo){try{S.mediaVideo.pause();}catch(e){}}
+    S.mediaVideo=$("mediaVideo");S.mediaVideo.src=URL.createObjectURL(file);S.mediaVideo.loop=false;S.mediaType="video";S.mode="file";
+    connectMediaElToEngine(S.mediaVideo);
+    S.mediaVideo.onloadedmetadata=()=>{setupMediaBar("video");S.mediaVideo.play().catch(()=>{});};
+    sendFrameNow();return;
+  }
+  if(file.type.startsWith("audio/")){
+    if(S.mediaAudio){try{S.mediaAudio.pause();}catch(e){}}
+    S.mediaAudio=$("mediaAudio");S.mediaAudio.src=URL.createObjectURL(file);S.mediaType="audio";S.mode="file";
+    connectMediaElToEngine(S.mediaAudio);
+    S.mediaAudio.onloadedmetadata=()=>{setupMediaBar("audio");S.mediaAudio.play().catch(()=>{});};
+    sendFrameNow();return;
+  }
+  if(file.type==="application/pdf"||name.endsWith(".pdf")){
+    toast("در حال بارگذاری PDF...","good");
+    try{
+      const pdfjs=await loadPdfJs();
+      const buf=await file.arrayBuffer();
+      S.pdfDoc=await pdfjs.getDocument({data:buf}).promise;S.pdfPage=1;
+      await renderPdfPage();
+      S.mediaType="pdf";S.mode="file";sendFrameNow();
+    }catch(err){toast("امکان نمایش PDF در این مرورگر فراهم نیست؛ می‌توانید از اشتراک صفحه استفاده کنید.","bad");}
+    return;
+  }
+  if(file.type.startsWith("text/")||name.endsWith(".txt")||name.endsWith(".md")||name.endsWith(".csv")){
+    const txt=await file.text();
+    const lines=txt.split(/\r?\n/);const per=18;S.textPages=[];
+    for(let i=0;i<lines.length;i+=per)S.textPages.push(lines.slice(i,i+per));
+    if(!S.textPages.length)S.textPages=[[]];S.textPage=1;
+    renderTextPage();S.mediaType="text";S.mode="file";sendFrameNow();return;
+  }
+  toast("این نوع فایل پشتیبانی نمی‌شود.","bad");
+}
+async function renderPdfPage(){
+  if(!S.pdfDoc)return;
+  const page=await S.pdfDoc.getPage(S.pdfPage);
+  const vp1=page.getViewport({scale:1});const scale=Math.min(900/vp1.width,500/vp1.height);const vp=page.getViewport({scale});
+  const c=document.createElement("canvas");c.width=960;c.height=540;const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,960,540);
+  const tmp=document.createElement("canvas");tmp.width=Math.floor(vp.width);tmp.height=Math.floor(vp.height);
+  await page.render({canvasContext:tmp.getContext("2d"),viewport:vp}).promise;
+  ctx.drawImage(tmp,(960-tmp.width)/2,(540-tmp.height)/2);
+  S.pdfCanvas=c;updatePageUI(S.pdfDoc.numPages,S.pdfPage);sendFrameNow();
+}
+function renderTextPage(){
+  const c=document.createElement("canvas");c.width=960;c.height=540;const ctx=c.getContext("2d");
+  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,960,540);ctx.fillStyle="#38bdf8";ctx.font="bold 20px Vazirmatn";ctx.textAlign="right";
+  ctx.fillText(`${S.mediaName} - صفحه ${S.textPage} از ${S.textPages.length}`,940,34);
+  ctx.fillStyle="#f8fafc";ctx.font="16px Vazirmatn,monospace";
+  (S.textPages[S.textPage-1]||[]).forEach((l,i)=>ctx.fillText(l.slice(0,90),940,68+i*25));
+  S.textCanvas=c;updatePageUI(S.textPages.length,S.textPage);sendFrameNow();
+}
+function updatePageUI(total,cur){
+  $("pageLabel").textContent=`${cur} / ${total}`;
+  $("stageBottom").classList.remove("hidden");
+}
+function prevPage(){
+  if(S.mediaType==="pdf"&&S.pdfDoc&&S.pdfPage>1){S.pdfPage--;renderPdfPage();}
+  else if(S.mediaType==="text"&&S.textPage>1){S.textPage--;renderTextPage();}
+}
+function nextPage(){
+  if(S.mediaType==="pdf"&&S.pdfDoc&&S.pdfPage<S.pdfDoc.numPages){S.pdfPage++;renderPdfPage();}
+  else if(S.mediaType==="text"&&S.textPage<S.textPages.length){S.textPage++;renderTextPage();}
+}
+function setupMediaBar(type){
+  const bar=$("mediaBar");bar.classList.remove("hidden");
+  const media=type==="video"?S.mediaVideo:S.mediaAudio;
+  if(!media)return;
+  $("mediaPlayBtn").textContent=media.paused?"▶":"⏸";
+  media.ontimeupdate=()=>{if(media.duration){$("mediaSeek").value=Math.floor(media.currentTime/media.duration*1000);$("mediaTime").textContent=fmtDur(media.currentTime);}};
+  media.onplay=()=>{$("mediaPlayBtn").textContent="⏸";};
+  media.onpause=()=>{$("mediaPlayBtn").textContent="▶";};
+  media.onended=()=>{$("mediaPlayBtn").textContent="▶";};
+}
+function fmtDur(s){s=Math.floor(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function toggleMediaPlay(){const m=S.mediaType==="video"?S.mediaVideo:S.mediaAudio;if(!m)return;if(m.paused)m.play().catch(()=>{});else m.pause();}
+function seekMedia(v){const m=S.mediaType==="video"?S.mediaVideo:S.mediaAudio;if(m&&m.duration)m.currentTime=(v/1000)*m.duration;}
+function closeMediaFile(){
+  if(S.mediaVideo){S.mediaVideo.pause();S.mediaVideo.removeAttribute("src");}
+  if(S.mediaAudio){S.mediaAudio.pause();S.mediaAudio.removeAttribute("src");}
+  $("mediaBar").classList.add("hidden");S.mode="none";S.mediaType="";sendFrameNow();
+}
+function openScreenShare(){toggleScreenShare();}
+async function toggleScreenShare(){
+  if(S.role!=="presenter"&&!(S.promoted&&S.perms.screen)){toast("اشتراک صفحه فقط با اجازه ارائه‌دهنده امکان‌پذیر است.","bad");return;}
+  if(S.screenStream){S.screenStream.getTracks().forEach(t=>t.stop());S.screenStream=null;S.screenVideo=null;if(S.mode==="screen")S.mode="none";toast("اشتراک صفحه متوقف شد.","good");sendFrameNow();return;}
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)throw new Error("no");
+    S.screenStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:S.lowData?8:15},audio:true});
+    S.screenVideo=$("screenVideo");S.screenVideo.srcObject=S.screenStream;S.screenVideo.play().catch(()=>{});
+    if(S.screenStream.getAudioTracks().length){
+      ensureAudio();try{const src=S.audioCtx.createMediaStreamSource(new MediaStream(S.screenStream.getAudioTracks()));src.connect(S.hostCapBus);src.connect(S.recBus);}catch(e){}
+    }
+    S.mode="screen";toast("اشتراک صفحه شروع شد.","good");sendFrameNow();
+    S.screenStream.getVideoTracks()[0].onended=()=>{toggleScreenShare();};
+  }catch(e){toast(isMobile()?"اشتراک صفحه در این مرورگر موبایل محدود است؛ می‌توانید فایل ارسال کنید یا دوربین را روشن کنید.":"اشتراک صفحه امکان‌پذیر نیست.","bad");}
+}
+
+/* ========== Whiteboard ========== */
+function openWhiteboard(){
+  if(S.role!=="presenter"&&!(S.promoted&&S.perms.board)){toast("وایت‌برد فقط با اجازه ارائه‌دهنده فعال است.","bad");return;}
+  S.mode="wb";$("wbTools").classList.remove("hidden");$("fileTools").classList.add("hidden");$("stageBottom").classList.add("hidden");sendFrameNow();
+}
+function closeWhiteboard(){
+  S.mode="file";$("wbTools").classList.add("hidden");$("fileTools").classList.remove("hidden");$("stageBottom").classList.remove("hidden");sendFrameNow();
+}
+function setWbTool(t){
+  S.wbTool=t;["pen","high","erase","text","select"].forEach(x=>{
+    const id="wbTool"+(x==="high"?"High":x==="erase"?"Erase":x==="select"?"Select":x.charAt(0).toUpperCase()+x.slice(1));
+    $(id)?.classList.toggle("active",(t===x)||(x==="pen"&&t==="pen")||(x==="high"&&t==="highlighter")||(x==="erase"&&t==="eraser")||(x==="text"&&t==="text")||(x==="select"&&t==="select"));
+  });
+}
+function pickWbImage(){$("wbImagePicker").click();}
+function onWbImagePicked(e){
+  const f=e.target.files[0];if(!f)return;e.target.value="";
+  const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const w=Math.min(320,img.width),h=w*(img.height/img.width);S.wbItems.push({type:"image",img,dataUrl:rd.result,x:(960-w)/2,y:(540-h)/2,w,h});S.wbSelected=S.wbItems.length-1;setWbTool("select");sendFrameNow();if(S.promoted)startGuestBroadcast();};img.src=rd.result;};rd.readAsDataURL(f);
+}
+function editSelectedWbText(){
+  if(S.wbSelected<0){toast("ابتدا یک نوشته را انتخاب کنید.","bad");return;}
+  const it=S.wbItems[S.wbSelected];if(!it||it.type!=="text"){toast("فقط متن قابل ویرایش است.","bad");return;}
+  const nv=prompt("متن را ویرایش کنید:",it.text);if(nv===null)return;
+  const v=nv.trim();if(!v){S.wbItems.splice(S.wbSelected,1);S.wbSelected=-1;}else{it.text=v;it.w=measureWbText(v,it.fontSize||28,it.font);it.h=(it.fontSize||28)*1.4;}
+  sendFrameNow();if(S.promoted)startGuestBroadcast();
+}
+function deleteSelectedWbItem(){
+  if(S.wbSelected<0){toast("ابتدا یک شیء را انتخاب کنید.","bad");return;}
+  S.wbItems.splice(S.wbSelected,1);S.wbSelected=-1;sendFrameNow();if(S.promoted)startGuestBroadcast();
+}
+function downloadWbImage(){
+  const c=document.createElement("canvas");c.width=960;c.height=540+42;const ctx=c.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);drawWb(ctx);
+  ctx.fillStyle="#f8fafc";ctx.fillRect(0,540,960,42);ctx.strokeStyle="#cbd5e1";ctx.beginPath();ctx.moveTo(0,540.5);ctx.lineTo(960,540.5);ctx.stroke();
+  ctx.fillStyle="#475569";ctx.font="15px Vazirmatn";ctx.textAlign="right";ctx.textBaseline="middle";
+  ctx.fillText(`جلسه: ${S.title} | ارائه‌دهنده: ${S.name} | تاریخ: ${new Date().toLocaleDateString("fa-IR")}`,940,561);
+  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`whiteboard-${Date.now()}.png`;a.click();
+}
+
+/* ========== Annotation & File Text ========== */
+function setAnnMode(m){
+  S.annMode=m;
+  ["Off","Pen","High","Text"].forEach(x=>{
+    const id="toolAnn"+(x==="Off"?"Off":x==="Pen"?"Pen":x==="High"?"High":"Text");
+    $(id)?.classList.toggle("active",(x==="Off"&&m==="off")||(x==="Pen"&&m==="pen")||(x==="High"&&m==="highlighter")||(x==="Text"&&m==="text"));
+  });
+  const ic=$("interactCanvas");
+  if(ic){ic.style.cursor=m==="off"?"default":(m==="text"?"text":"crosshair");}
+  if(m!=="off"&&S.panMode){S.panMode=false;$("panBtn").classList.remove("active");}
+}
+function clearAnnotations(){S.annStrokes=[];sendFrameNow();}
+function zoomStep(d){S.zoom=Math.max(.5,Math.min(3.2,+(S.zoom+d).toFixed(2)));$("zoomLabel").textContent=Math.round(S.zoom*100)+"%";sendFrameNow();}
+function resetZoom(){S.zoom=1;S.panX=0;S.panY=0;S.panMode=false;$("panBtn").classList.remove("active");$("zoomLabel").textContent="100%";sendFrameNow();}
+function togglePan(){S.panMode=!S.panMode;$("panBtn").classList.toggle("active",S.panMode);if(S.panMode)setAnnMode("off");}
+
+/* Interaction on stage */
+function setupInteract(){
+  const ic=$("interactCanvas");if(!ic)return;
+  function pt(e){
+    const r=ic.getBoundingClientRect();const t=e.touches?e.touches[0]:e;
+    return {x:(t.clientX-r.left)/r.width*960,y:(t.clientY-r.top)/r.height*540};
+  }
+  let last=null,panStart=null,drag=null;
+  function hitWb(p){
+    for(let i=S.wbItems.length-1;i>=0;i--){
+      const it=S.wbItems[i];
+      if(it.type==="image"){if(p.x>=it.x&&p.x<=it.x+it.w&&p.y>=it.y&&p.y<=it.y+it.h)return i;}
+      else if(it.type==="text"){const w=it.w||measureWbText(it.text,it.fontSize||28,it.font);const h=it.h||(it.fontSize||28)*1.4;if(p.x>=it.x&&p.x<=it.x+w&&p.y>=it.y&&p.y<=it.y+h)return i;}
+      else if(it.type==="stroke"){for(const q of it.points){if(Math.hypot(q.x-p.x,q.y-p.y)<=Math.max(10,it.width||4))return i;}}
+    }
+    return -1;
+  }
+  function down(e){
+    if(S.role!=="presenter"&&!S.promoted)return;
+    const p=pt(e);last=p;
+    if(S.mode==="wb"){
+      if(S.wbTool==="select"){
+        const idx=hitWb(p);S.wbSelected=idx;
+        if(idx>=0){const it=S.wbItems[idx];if(it.type==="image"||it.type==="text"){const w=it.w||measureWbText(it.text,it.fontSize||28,it.font),h=it.h||(it.fontSize||28)*1.4;const near=Math.abs(p.x-(it.x+w))<24&&Math.abs(p.y-(it.y+h))<24;drag=near?{mode:"resize",idx,sx:p.x,sy:p.y,ow:w,oh:h}:{mode:"move",idx,sx:p.x,sy:p.y,ox:it.x,oy:it.y};}}
+        e.preventDefault();return;
+      }
+      if(S.wbTool==="eraser"){const idx=hitWb(p);if(idx>=0){S.wbItems.splice(idx,1);S.wbSelected=-1;sendFrameNow();}e.preventDefault();return;}
+      if(S.wbTool==="text"){
+        const txt=prompt("متن را وارد کنید:");if(txt&&txt.trim()){const fs=Number(prompt("اندازه فونت (20-52):","28"))||28;const w=measureWbText(txt.trim(),fs,"Vazirmatn");S.wbItems.push({type:"text",text:txt.trim(),x:p.x-w/2,y:p.y-10,w,h:fs*1.4,fontSize:fs,color:"#0284c7",font:"Vazirmatn"});S.wbSelected=S.wbItems.length-1;sendFrameNow();}
+        e.preventDefault();return;
+      }
+      const st={type:"stroke",points:[p],color:S.wbTool==="highlighter"?"#f59e0b":"#0284c7",width:S.wbTool==="highlighter"?18:4,alpha:S.wbTool==="highlighter"?.35:1};
+      S.wbItems.push(st);S.wbCurrent=st;S.wbDrawing=true;e.preventDefault();return;
+    }
+    if(S.mode==="file"){
+      if(S.panMode){panStart={x:p.x,y:p.y,px:S.panX,py:S.panY};e.preventDefault();return;}
+      if(S.annMode==="text"){
+        // hit existing text?
+        for(let i=S.fileTexts.length-1;i>=0;i--){const t=S.fileTexts[i];const w=measureWbText(t.text,t.fontSize||24,t.font);if(p.x>=t.x&&p.x<=t.x+w&&p.y>=t.y&&p.y<=t.y+(t.fontSize||24)*1.4){if(e.detail===2||e.type==="touchstart"){const nv=prompt("ویرایش متن:",t.text);if(nv!==null){const v=nv.trim();if(!v)S.fileTexts.splice(i,1);else t.text=v;}sendFrameNow();return;}fileDrag={idx:i,sx:p.x,sy:p.y,ox:t.x,oy:t.y};e.preventDefault();return;}}
+        const txt=prompt("متن روی فایل را بنویسید:");if(txt&&txt.trim()){S.fileTexts.push({text:txt.trim(),x:p.x/960,y:p.y/540,fontSize:24,color:"#ef4444",font:"Vazirmatn"});sendFrameNow();if(S.promoted)startGuestBroadcast();}
+        e.preventDefault();return;
+      }
+      if(S.annMode==="pen"||S.annMode==="highlighter"){S.annDrawing=true;S.annLast={x:p.x/960,y:p.y/540};e.preventDefault();return;}
+    }
+  }
+  let fileDrag=null;
+  function move(e){
+    const p=pt(e);
+    if(S.mode==="wb"){
+      if(drag){const it=S.wbItems[drag.idx];if(!it)return;if(drag.mode==="move"){it.x=drag.ox+(p.x-drag.sx);it.y=drag.oy+(p.y-drag.sy);}else{it.w=Math.max(60,drag.ow+(p.x-drag.sx));it.h=Math.max(40,drag.oh+(p.y-drag.sy));}sendFrameNow();e.preventDefault();return;}
+      if(S.wbDrawing&&S.wbCurrent){S.wbCurrent.points.push(p);e.preventDefault();return;}
+    }
+    if(S.mode==="file"){
+      if(panStart){S.panX=panStart.px+(p.x-panStart.x);S.panY=panStart.py+(p.y-panStart.y);sendFrameNow();e.preventDefault();return;}
+      if(fileDrag){const t=S.fileTexts[fileDrag.idx];if(t){t.x=(fileDrag.ox*960+(p.x-fileDrag.sx))/960;t.y=(fileDrag.oy*540+(p.y-fileDrag.sy))/540;sendFrameNow();}e.preventDefault();return;}
+      if(S.annDrawing&&S.annLast){const st={x1:S.annLast.x,y1:S.annLast.y,x2:p.x/960,y2:p.y/540,color:S.annMode==="highlighter"?"#f59e0b":"#ef4444",mode:S.annMode,alpha:S.annMode==="highlighter"?.35:1};S.annStrokes.push(st);sendFrameNow();S.annLast={x:p.x/960,y:p.y/540};e.preventDefault();}
+    }
+  }
+  function up(){drag=null;fileDrag=null;panStart=null;S.wbDrawing=false;S.wbCurrent=null;S.annDrawing=false;S.annLast=null;if(S.promoted)startGuestBroadcast();}
+  ic.addEventListener("pointerdown",down);
+  ic.addEventListener("pointermove",move);
+  ic.addEventListener("pointerup",up);
+  ic.addEventListener("touchstart",down,{passive:false});
+  ic.addEventListener("touchmove",move,{passive:false});
+  ic.addEventListener("touchend",up);
+  ic.addEventListener("wheel",e=>{if(S.mode==="file"){e.preventDefault();zoomStep(e.deltaY<0?.1:-.1);}},{passive:false});
+}
+
+/* ========== Guest broadcast for promoted ========== */
+function startGuestBroadcast(){
+  if(!S.promoted)return;
+  if(S.guestInt)clearInterval(S.guestInt);
+  S.guestInt=setInterval(()=>{
+    if(!S.promoted)return;
+    drawStage();
+    const url=captureFrame(640,360,.5);
+    if(url)mqttPub("state",{type:"guest_frame",dataUrl:url,name:S.name,ts:Date.now()});
+  },700);
+}
+function stopGuestBroadcast(){if(S.guestInt){clearInterval(S.guestInt);S.guestInt=null;}}
+
+/* ========== Auth & Persistence ========== */
+function getCols(){try{return JSON.parse(localStorage.getItem(KEY_COL)||"[]");}catch(e){return [];}}
+function saveCols(l){try{localStorage.setItem(KEY_COL,JSON.stringify(l));}catch(e){}}
+function fixedRoom(user,isAdmin){return isAdmin?ADMIN_ROOM:"room_"+cleanCode(user||"host");}
+function requestHostLogin(){if(S.authed){openPresenterModal();return;}$("hostUser").value="";$("hostPass").value="";$("hostLoginModal").classList.remove("hidden");$("hostUser").focus();}
+function verifyHostLogin(){
+  const u=$("hostUser").value.trim(),p=$("hostPass").value.trim();
+  if(!u||!p){toast("نام کاربری و رمز را وارد کنید.","bad");return;}
+  if(u===ADMIN_USER&&p===ADMIN_PASS){S.authed=true;S.isAdmin=true;S.authUser=u;S.authName=ADMIN_NAME;closeModal("hostLoginModal");openPresenterModal();return;}
+  const f=getCols().find(c=>c.username===u&&c.password===p);
+  if(!f){toast("نام کاربری یا رمز نادرست است.","bad");return;}
+  const now=Date.now();if(f.startAt&&now<f.startAt){toast("زمان شروع اعتبار فرا نرسیده است.","bad");return;}if(f.expiresAt&&now>f.expiresAt){toast("مدت اعتبار به پایان رسیده است.","bad");return;}
+  S.authed=true;S.isAdmin=false;S.authUser=f.username;S.authName=f.name||f.username;closeModal("hostLoginModal");openPresenterModal();
+}
+function openPresenterModal(){
+  $("hostWelcomeText").textContent=S.isAdmin?"مدیر کل (طراح برنامه)":`ارائه‌دهنده: ${S.authName}`;
+  $("presenterName").value=S.authName;
+  $("meetingCode").value=fixedRoom(S.authUser,S.isAdmin);
+  $("adminPanelBtn").classList.toggle("hidden",!S.isAdmin);
+  $("presenterModal").classList.remove("hidden");
+}
+function copyHostLink(){const l=location.origin+location.pathname+"#t="+encodeURIComponent(S.authUser);copyText(l,"لینک ورود ارائه‌دهنده کپی شد.");}
+function copyJoinLink(){const r=fixedRoom(S.authUser,S.isAdmin);const l=location.origin+location.pathname+"#r="+r;copyText(l,"لینک پایدار شرکت‌کنندگان کپی شد.");}
+function copyText(t,m){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(m,"good")).catch(()=>fbCopy(t,m));else fbCopy(t,m);}
+function fbCopy(t,m){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast(m,"good");}
+function openAdminModal(){if(!S.isAdmin){toast("فقط مدیر کل دسترسی دارد.","bad");return;}renderCols();$("adminModal").classList.remove("hidden");}
+function renderCols(){
+  const list=getCols(),now=Date.now();
+  $("colleaguesList").innerHTML=list.length?list.map((c,i)=>{
+    let st="فعال",bg="#dcfce7",col="#166534";
+    if(c.startAt&&now<c.startAt){st="هنوز شروع نشده";bg="#fef3c7";col="#92400e";}
+    else if(c.expiresAt&&now>c.expiresAt){st="منقضی شده";bg="#fee2e2";col="#991b1b";}
+    const hl=location.origin+location.pathname+"#t="+encodeURIComponent(c.username);
+    const jl=location.origin+location.pathname+"#r="+(c.room||fixedRoom(c.username,false));
+    return `<div class="user-row" style="flex-direction:column;align-items:stretch;gap:3px;padding:6px">
+      <div style="display:flex;justify-content:space-between"><strong style="font-size:11px">${safe(c.name)} <span class="ltr" style="color:#64748b">(${safe(c.username)})</span></strong><span style="background:${bg};color:${col};padding:1px 6px;border-radius:99px;font-size:9px;font-weight:800">${st}</span></div>
+      <div style="font-size:9.5px;color:#475569">جلسه: <span class="ltr">${safe(c.room||fixedRoom(c.username,false))}</span></div>
+      <div style="display:flex;gap:3px;flex-wrap:wrap"><button class="btn small secondary" onclick="copyText('${safe(hl)}','لینک ارائه‌دهنده کپی شد.')">🔗 لینک ارائه‌دهنده</button><button class="btn small secondary" onclick="copyText('${safe(jl)}','لینک شرکت‌کننده کپی شد.')">🔗 لینک شرکت‌کننده</button><button class="btn small red" onclick="removeCol(${i})">حذف</button></div>
+    </div>`;
+  }).join(""):`<p class="muted" style="font-size:11px;text-align:center">همکاری ثبت نشده است.</p>`;
+}
+function addColleague(){
+  const name=$("newColName").value.trim(),u=$("newColUser").value.trim(),p=$("newColPass").value.trim(),st=$("newColStart").value,hrs=Number($("newColHours").value)||72;
+  if(!name||!u||!p){toast("همه فیلدها را کامل کنید.","bad");return;}
+  if(u===ADMIN_USER){toast("نام کاربری رزرو است.","bad");return;}
+  const list=getCols();if(list.some(c=>c.username===u)){toast("نام کاربری تکراری است.","bad");return;}
+  const startAt=st?new Date(st).getTime():Date.now(),expiresAt=startAt+hrs*3600*1000;
+  list.push({name,username:u,password:p,startAt,expiresAt,hours:hrs,room:fixedRoom(u,false)});saveCols(list);
+  $("newColName").value="";$("newColUser").value="";$("newColPass").value="";$("newColStart").value="";renderCols();toast("همکار اضافه شد.","good");
+}
+function removeCol(i){const l=getCols();l.splice(i,1);saveCols(l);renderCols();}
+function openParticipantModal(){$("participantModal").classList.remove("hidden");if(S.fromInvite)$("manualCodeBox").classList.add("hidden");}
+function cancelPrejoin(){$("prejoinModal").classList.add("hidden");S.preStream?.getTracks().forEach(t=>t.stop());S.preStream=null;}
+function openInviteModal(){const l=location.origin+location.pathname+"#r="+S.room;$("inviteLinkText").value=l;$("inviteNote").textContent=`کد ثابت جلسه: ${S.room}`;$("inviteModal").classList.remove("hidden");}
+function copyInvite(){copyText($("inviteLinkText").value,"لینک کوتاه کپی شد.");}
+function shareInvite(){const t=$("inviteLinkText").value;if(navigator.share)navigator.share({title:S.title,text:`ورود به جلسه ${S.title}:`,url:t}).catch(()=>{});else copyInvite();}
+
+async function openPrejoin(){
+  $("prejoinModal").classList.remove("hidden");$("prejoinStatus").textContent="در حال دریافت مجوز میکروفن و دوربین...";
+  try{
+    const vc=S.lowData?false:{width:{ideal:320},height:{ideal:240},frameRate:15};
+    S.preStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:vc});
+    $("prejoinVideo").srcObject=S.preStream;S.micOn=S.preStream.getAudioTracks().length>0;S.camOn=S.preStream.getVideoTracks().length>0;
+    $("preMicBtn").classList.toggle("active",S.micOn);$("preCamBtn").classList.toggle("active",S.camOn);
+    $("prejoinPlaceholder").style.display=S.camOn?"none":"grid";$("prejoinStatus").textContent="دسترسی تأیید شد.";
+  }catch(e){
+    try{S.preStream=await navigator.mediaDevices.getUserMedia({audio:true});S.micOn=true;S.camOn=false;$("preMicBtn").classList.add("active");$("preCamBtn").classList.remove("active");$("prejoinPlaceholder").style.display="grid";$("prejoinStatus").textContent="فقط میکروفن فعال است.";}
+    catch(err){S.micOn=false;S.camOn=false;$("preMicBtn").classList.remove("active");$("preCamBtn").classList.remove("active");$("prejoinStatus").textContent="به صورت شنونده وارد می‌شوید.";}
+  }
+}
+function togglePreMic(){if(!S.preStream)return;S.micOn=!S.micOn;S.preStream.getAudioTracks().forEach(t=>t.enabled=S.micOn);$("preMicBtn").classList.toggle("active",S.micOn);}
+function togglePreCam(){if(!S.preStream)return;S.camOn=!S.camOn;S.preStream.getVideoTracks().forEach(t=>t.enabled=S.camOn);$("preCamBtn").classList.toggle("active",S.camOn);$("prejoinPlaceholder").style.display=S.camOn?"none":"grid";}
+function startPresenter(){
+  if(!S.authed){closeModal("presenterModal");requestHostLogin();return;}
+  S.role="presenter";S.promoted=false;S.title=$("presenterTitle").value.trim()||"جلسه مجازی";S.name=$("presenterName").value.trim()||S.authName||"ارائه‌دهنده";S.room=fixedRoom(S.authUser,S.isAdmin);
+  closeModal("presenterModal");openPrejoin();
+}
+function startParticipant(){
+  const n=$("participantName").value.trim();if(!n){toast("نام خود را وارد کنید.","bad");return;}
+  const r=S.room||cleanCode($("participantCode").value);if(!r){toast("کد جلسه را وارد کنید.","bad");return;}
+  if(localStorage.getItem("om_ended_"+r)==="1"){$("endedScreen").classList.remove("hidden");closeModal("participantModal");return;}
+  S.role="participant";S.promoted=false;S.name=n;S.room=r;sessionStorage.setItem("om_student_mode","1");closeModal("participantModal");openPrejoin();
+}
+function joinMeetingNow(){ensureAudio();$("prejoinModal").classList.add("hidden");S.localStream=S.preStream||new MediaStream();$("prejoinVideo").srcObject=null;enterMeeting();}
+function applyRoleUI(){
+  const isHost=S.role==="presenter";
+  document.body.classList.toggle("is-participant",!isHost);
+  document.querySelectorAll(".host-tool").forEach(el=>el.classList.toggle("hidden",!isHost && !(S.promoted&&el.id==="uploadBtn") && !(S.promoted&&S.perms.board&&el.id==="boardBtn") && !(S.promoted&&S.perms.screen&&el.id==="screenBtn")));
+  document.querySelectorAll(".host-only").forEach(el=>el.classList.toggle("hidden",!isHost));
+  $("stageToolbar").classList.toggle("hidden",!isHost && !S.promoted);
+  $("interactCanvas").classList.toggle("hidden",!isHost && !S.promoted);
+  $("stageBottom").classList.toggle("hidden",!isHost && !S.promoted);
+  $("mediaBar").classList.add("hidden");
+  if(S.promoted){
+    if(S.perms.file)$("uploadBtn").classList.remove("hidden");
+    if(S.perms.board)$("boardBtn").classList.remove("hidden");
+    if(S.perms.screen)$("screenBtn").classList.remove("hidden");
+  }
+  if(!isHost){
+    $("sidebarVideoBox").style.display="grid";
+  }
+}
+
+/* ========== Meeting entry ========== */
+async function enterMeeting(){
+  ensureAudio();$("home").classList.add("hidden");$("goodbyeScreen").classList.add("hidden");$("endedScreen").classList.add("hidden");$("meeting").classList.remove("hidden");
+  S.startedAt=Date.now();S.ended=false;S.mode="welcome";S.micBusy=false;
+  $("meetingName").textContent=S.title;$("meetingMeta").textContent=`${S.role==="presenter"?"ارائه‌دهنده":"شرکت‌کننده"} · کد جلسه: ${S.room}`;
+  $("svName").textContent=S.name;$("svAvatar").textContent=initials(S.name);
+  if(S.role==="presenter")localStorage.removeItem("om_ended_"+S.room);
+  applyRoleUI();applyDock();
+  initStage();
+  if(S.role==="presenter"){
+    S.attendance=[{name:S.name+" (ارائه‌دهنده)",role:"ارائه‌دهنده",joinTime:Date.now(),leaveTime:null,peerId:"me"}];
+    await restoreState();
+  } else {
+    $("stageToolbar").classList.add("hidden");
+    $("interactCanvas").classList.add("hidden");
+    $("stageBottom").classList.add("hidden");
+    showWaiting(true);
+  }
+  if(S.localStream){
+    $("localVideo").srcObject=S.localStream;
+    if(S.role==="presenter")$("sidebarTeacherVideo").srcObject=S.localStream;
+    S.localStream.getAudioTracks().forEach(t=>t.enabled=S.micOn);
+    connectMicToEngine(S.localStream);
+  }
+  updateMicUI();renderParticipants();renderChat();renderAttendance();renderExamResults();
+  startStageLoop();
+  if(S.timerInt)clearInterval(S.timerInt);S.timerInt=setInterval(updateTimer,1000);
+  if(S.role==="presenter"&&S.camOn&&S.localStream?.getVideoTracks().length){
+    $("sidebarVideoBox").classList.add("camera-on");$("svPlaceholder").style.display="none";$("camBtn").classList.add("active");
+  }
+  initMqtt();
+  if(S.role==="presenter"){
+    if(S.hbInt)clearInterval(S.hbInt);
+    S.hbInt=setInterval(()=>{if(!S.ended){mqttPub("sig",{type:"host_present",name:S.name,mic:S.micOn});sendFrameNowIfNeeded();}},1000);
+    setTimeout(()=>{mqttPub("sig",{type:"host_present",name:S.name,mic:S.micOn});sendFrameNow();},300);
+  } else {
+    if(S.hbInt)clearInterval(S.hbInt);
+    S.hbInt=setInterval(()=>{
+      if(S.ended)return;
+      if(Date.now()-S.lastHostSeen>5000 && !S.waiting)showWaiting(true);
+      if(Date.now()-S.lastHostSeen<5000 && S.waiting)showWaiting(false);
+      if(!S.pcs.has("host")||S.pcs.get("host").connectionState!=="connected"){
+        sendHello(true);
+      } else if(Date.now()-S.lastHostSeen<5000 && S.waiting){showWaiting(false);}
+    },1500);
+    sendHello(true);
+  }
+  toast("وارد جلسه شدید.","good");
+}
+function showWaiting(v){
+  S.waiting=v;document.body.classList.toggle("waiting-host",v);
+  if(S.role==="participant")$("studentWaitingOverlay").classList.toggle("hidden",!v);
+  else $("studentWaitingOverlay").classList.add("hidden");
+}
+function sendHello(reqSync){mqttPub("sig",{type:"hello",name:S.name,mic:S.micOn,reqSync:!!reqSync});}
+function sendFrameNowIfNeeded(){if(S.anyPeerNeedsFallbackFrame())sendFrameNow();}
+function updateTimer(){const s=Math.floor((Date.now()-S.startedAt)/1000);$("timer").textContent=`${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;}
+
+/* ========== State persistence ========== */
+async function saveState(){
+  try{
+    const state={
+      title:S.title,name:S.name,room:S.room,mode:S.mode,mediaType:S.mediaType,mediaName:S.mediaName,
+      zoom:S.zoom,panX:S.panX,panY:S.panY,annot:S.annStrokes.slice(-200),fileTexts:S.fileTexts,
+      wbItems:S.wbItems.map(it=>it.type==="image"?{type:"image",dataUrl:it.dataUrl,x:it.x,y:it.y,w:it.w,h:it.h}:it.type==="stroke"?it:{...it}),
+      chat:S.chatHistory.slice(-80),lastFrame:captureFrame(640,360,.5),ts:Date.now()
+    };
+    localStorage.setItem("om_state_"+S.room,JSON.stringify(state));
+  }catch(e){}
+}
+async function restoreState(){
+  try{
+    const raw=localStorage.getItem("om_state_"+S.room);if(!raw)return;
+    const st=JSON.parse(raw);
+    S.title=st.title||S.title;S.name=st.name||S.name;S.mode=st.mode||"welcome";S.mediaType=st.mediaType||"";
+    S.mediaName=st.mediaName||"";S.zoom=st.zoom||1;S.panX=st.panX||0;S.panY=st.panY||0;
+    S.annStrokes=st.annot||[];S.fileTexts=st.fileTexts||[];S.chatHistory=st.chat||[];
+    S.wbItems=[];
+    if(Array.isArray(st.wbItems)){
+      for(const it of st.wbItems){
+        if(it.type==="image"&&it.dataUrl){await new Promise(res=>{const img=new Image();img.onload=()=>{S.wbItems.push({...it,img});res();};img.onerror=res;img.src=it.dataUrl;});}
+        else S.wbItems.push({...it});
+      }
+    }
+    if(st.lastFrame){const img=new Image();img.onload=()=>{S.restoredFrame=img;};img.src=st.lastFrame;}
+    renderChat();updateMicUI();
+  }catch(e){}
+}
+function syncStateTo(target){
+  if(S.role!=="presenter")return;
+  const frame=captureFrame(640,360,.5);
+  mqttPub("sig",{type:"state_sync",target,name:S.name,title:S.title,frame,chat:S.chatHistory.slice(-60),mic:S.micOn,hostName:S.name});
+}
+
+/* ========== Signaling & WebRTC ========== */
+const RTC_CFG={iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"},
+  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turns:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"}
+],iceCandidatePoolSize:4,bundlePolicy:"max-bundle"};
+
+function handleMsg(sub,msg){
+  if(sub==="sig")handleSig(msg);
+  else if(sub==="chat")handleChat(msg);
+  else if(sub==="state")handleState(msg);
+  else if(sub==="audio")handleAudio(msg);
+  else if(sub==="event")handleEvent(msg);
+}
+function handleSig(msg){
+  if(S.role==="presenter"){
+    if(msg.type==="hello")onHello(msg);
+    else if(msg.type==="answer"){const pc=S.pcs.get(msg.from);if(pc)pc.setRemoteDescription(new RTCSessionDescription(msg.sdp)).catch(()=>{});}
+    else if(msg.type==="ice"){const pc=S.pcs.get(msg.from);if(pc&&msg.candidate)pc.addIceCandidate(new RTCIceCandidate(msg.candidate)).catch(()=>{});}
+    else if(msg.type==="mic_state"){const e=S.peers.get(msg.from);if(e){e.mic=!!msg.mic;renderParticipants();}}
+  } else {
+    if(msg.type==="host_present"){
+      S.lastHostSeen=Date.now();S.hostId=msg.from;S.hostName=msg.name||S.hostName;S.hostMicOn=!!msg.mic;
+      $("svName").textContent=S.hostName;$("svAvatar").textContent=initials(S.hostName);showWaiting(false);
+      const pc=S.pcs.get("host");
+      if(!pc||pc.connectionState==="failed"||pc.connectionState==="disconnected"||pc.connectionState==="closed")sendHello(true);
+    } else if(msg.type==="host_leave"){showWaiting(true);}
+    else if(msg.type==="offer"){onHostOffer(msg);}
+    else if(msg.type==="ice"){const pc=S.pcs.get("host");if(pc&&msg.candidate)pc.addIceCandidate(new RTCIceCandidate(msg.candidate)).catch(()=>{});}
+    else if(msg.type==="state_sync"){
+      if(msg.title)$("meetingName").textContent=msg.title;
+      if(msg.chat&&Array.isArray(msg.chat)){S.chatHistory=msg.chat;renderChat();}
+      if(msg.frame){showFallbackFrame(msg.frame);}
+      S.hostName=msg.hostName||msg.name||S.hostName;$("svName").textContent=S.hostName;showWaiting(false);
+      sendHello(false);
+    }
+    else if(msg.type==="force_mic"){
+      setMicForced(!!msg.on);
+    } else if(msg.type==="kick"){forceCloseParticipant("شما توسط ارائه‌دهنده از جلسه خارج شدید.");}
+    else if(msg.type==="role_update"){
+      S.promoted=!!msg.promoted;S.perms=msg.perms||{file:false,board:false,screen:false};
+      applyRoleUI();if(S.promoted)toast("شما به عنوان کمک‌ارائه‌دهنده ارتقا یافتید.","good");
+      if(S.promoted&&S.perms.file)$("uploadBtn").classList.remove("hidden");
+      if(S.promoted)startGuestBroadcast();
+    } else if(msg.type==="audio_mode"){
+      S.audioMode=msg.mode==="webrtc"?"webrtc":"mqtt";
+    } else if(msg.type==="host_cam_state"){
+      if(msg.camOn){$("sidebarVideoBox").classList.add("camera-on");$("svPlaceholder").style.display="none";}else{$("sidebarVideoBox").classList.remove("camera-on");$("svPlaceholder").style.display="";}
+    } else if(msg.type==="teacher_speaking"){
+      if(msg.on)S.speaking.add("host");else S.speaking.delete("host");
+      renderParticipants();
+    } else if(msg.type==="meeting_ended"){
+      forceEnded();
+    }
+  }
+}
+function handleState(msg){
+  if(msg.type==="frame"){
+    if(S.role==="participant"&&!S.webrtcVideoOk){showFallbackFrame(msg.dataUrl);}
+  } else if(msg.type==="guest_frame"){
+    if(S.role==="presenter"){
+      const img=new Image();img.onload=()=>{S.guestImg=img;S.guestLastTs=msg.ts||Date.now();if(S.guestShow)sendFrameNow();};img.src=msg.dataUrl;
+    }
+  } else if(msg.type==="guest_show"){
+    S.guestShow=!!msg.show;
+    if(S.promoted&&S.guestShow)startGuestBroadcast();
+    if(!S.guestShow)S.guestImg=null;
+    sendFrameNow();
+  } else if(msg.type==="guest_clear"){
+    S.guestShow=false;S.guestImg=null;if(S.promoted)stopGuestBroadcast();sendFrameNow();
+  } else if(msg.type==="chat_lock"){
+    if(S.role==="participant")setChatLockedUI(!!msg.locked);
+  } else if(msg.type==="chat_clear"){
+    S.chatHistory=[];renderChat();
+  } else if(msg.type==="chat_edit"){
+    const it=S.chatHistory.find(c=>c.id===msg.id);if(it){it.text=msg.text;it.edited=true;renderChat();}
+  } else if(msg.type==="chat_delete"){
+    S.chatHistory=S.chatHistory.filter(c=>c.id!==msg.id);renderChat();
+  } else if(msg.type==="poll_start"){
+    if(S.role==="participant")showStudentPoll(msg.poll);
+  } else if(msg.type==="poll_end"){
+    if(S.role==="participant")$("studentPollOverlay").classList.add("hidden");
+  } else if(msg.type==="exam_start"){
+    if(S.role==="participant")showStudentExam(msg.exam);
+  } else if(msg.type==="meeting_ended"){
+    forceEnded();
+  }
+}
+function handleAudio(msg){
+  if(!msg.data)return;
+  if(S.role==="presenter"){
+    if(msg.fromWho==="host")return;
+    playMqttAudio(msg.fromWho,msg.data);
+  } else {
+    if(msg.fromWho==="host")playMqttAudio("host",msg.data);
+  }
+}
+function handleEvent(msg){
+  if(msg.type==="student_join"&&S.role==="presenter"){toast(`🎓 ${msg.name} وارد جلسه شد.`,"good");chime();}
+  else if(msg.type==="hand"&&S.role==="presenter"){toast(`✋ ${msg.name} درخواست صحبت کرد!`,"good");chime();}
+  else if(msg.type==="hand_ack"&&S.role==="participant"){toast("ارائه‌دهنده درخواست صحبت شما را دید.","good");}
+  else if(msg.type==="poll_vote"&&S.role==="presenter"){if(S.activePoll&&S.activePoll.options[msg.idx]){S.activePoll.options[msg.idx].votes++;showTeacherPoll(S.activePoll);}}
+  else if(msg.type==="exam_submit"&&S.role==="presenter")handleExamSubmit(msg);
+  else if(msg.type==="meeting_ended")forceEnded();
+}
+function showFallbackFrame(dataUrl){
+  const img=$("remoteStageImg");img.src=dataUrl;img.style.display="block";
+  if($("remoteStageVideo").style.display!=="block"||!S.webrtcVideoOk){$("remoteStageVideo").style.display="none";}
+  showWaiting(false);
+}
+async function onHello(msg){
+  const pid=msg.from,now=Date.now();
+  if(!S.peers.has(pid)){
+    S.peers.set(pid,{name:msg.name||"شرکت‌کننده",mic:!!msg.mic,promoted:false,perms:{file:false,board:false,screen:false},joinTime:now,leaveTime:null,lastSeen:now,webrtcAudioOk:false,webrtcVideoOk:false});
+    S.attendance.push({name:msg.name||"شرکت‌کننده",role:"شرکت‌کننده",joinTime:now,leaveTime:null,peerId:pid});
+    mqttPub("event",{type:"student_join",name:msg.name||"شرکت‌کننده"});
+  }
+  const e=S.peers.get(pid);e.name=msg.name||e.name;e.mic=!!msg.mic;e.lastSeen=now;e.leaveTime=null;
+  renderParticipants();renderAttendance();
+  mqttPub("sig",{type:"host_present",target:pid,name:S.name,mic:S.micOn});
+  if(msg.reqSync||!e.synced){e.synced=true;syncStateTo(pid);}
+  const pc=S.pcs.get(pid);
+  if(!pc||pc.connectionState==="failed"||pc.connectionState==="closed"||pc.connectionState==="disconnected"){
+    createHostOffer(pid);
+  }
+}
+function ensureHostTracks(){
+  ensureAudio();
+  if(!S.stageStream){S.stageStream=S.stageCanvas.captureStream(12);S.stageVideoTrack=S.stageStream.getVideoTracks()[0];}
+  if(!S.hostMixTrack){S.hostMixTrack=S.hostMixDest.stream.getAudioTracks()[0];}
+}
+async function createHostOffer(pid){
+  ensureHostTracks();
+  if(S.pcs.has(pid)){try{S.pcs.get(pid).close();}catch(e){}}
+  const pc=new RTCPeerConnection(RTC_CFG);S.pcs.set(pid,pc);
+  const stream=new MediaStream([S.stageVideoTrack,S.hostMixTrack]);
+  try{pc.addTrack(S.stageVideoTrack,stream);pc.addTrack(S.hostMixTrack,stream);}catch(e){}
+  pc.onicecandidate=e=>{if(e.candidate)mqttPub("sig",{type:"ice",target:pid,candidate:e.candidate});};
+  pc.ontrack=e=>{
+    const entry=S.peers.get(pid);if(!entry)return;
+    if(e.track.kind==="audio"){
+      entry.webrtcAudioOk=true;
+      let a=S.peerAudioEls.get(pid);if(!a){a=document.createElement("audio");a.autoplay=true;a.playsInline=true;$("peerAudioContainer").appendChild(a);S.peerAudioEls.set(pid,a);}
+      a.srcObject=e.streams[0];a.play().catch(()=>{});
+      connectPeerAudioToRec(e.streams[0],pid);
+      mqttPub("sig",{type:"audio_mode",target:pid,mode:"webrtc"});
+    } else if(e.track.kind==="video"){entry.webrtcVideoOk=true;}
+  };
+  pc.onconnectionstatechange=()=>{
+    const entry=S.peers.get(pid);if(!entry)return;
+    if(pc.connectionState==="connected"){entry.webrtcVideoOk=true;}
+    if(pc.connectionState==="failed"||pc.connectionState==="disconnected"||pc.connectionState==="closed"){
+      entry.webrtcAudioOk=false;entry.webrtcVideoOk=false;mqttPub("sig",{type:"audio_mode",target:pid,mode:"mqtt"});
+    }
+  };
+  try{
+    const off=await pc.createOffer();await pc.setLocalDescription(off);
+    mqttPub("sig",{type:"offer",target:pid,sdp:pc.localDescription});
+  }catch(e){}
+}
+async function onHostOffer(msg){
+  if(S.pcs.has("host")){try{S.pcs.get("host").close();}catch(e){}}
+  const pc=new RTCPeerConnection(RTC_CFG);S.pcs.set("host",pc);
+  if(S.localStream&&S.localStream.getAudioTracks().length){
+    S.localStream.getAudioTracks().forEach(t=>{try{pc.addTrack(t,S.localStream);}catch(e){}});
+  }
+  pc.onicecandidate=e=>{if(e.candidate)mqttPub("sig",{type:"ice",target:msg.from,candidate:e.candidate});};
+  pc.ontrack=e=>{
+    if(e.streams&&e.streams[0]){
+      const st=e.streams[0];
+      if(e.track.kind==="video"){
+        S.webrtcVideoOk=true;
+        const v=$("remoteStageVideo");v.srcObject=st;v.style.display="block";v.play().catch(()=>{});
+        $("remoteStageImg").style.display="none";
+        $("sidebarTeacherVideo").srcObject=st;
+        $("sidebarVideoBox").classList.add("camera-on");$("svPlaceholder").style.display="none";
+      }
+      if(e.track.kind==="audio"){
+        S.webrtcAudioOk=true;
+        const a=$("hostAudioEl");a.srcObject=st;a.play().catch(()=>{});
+      }
+    }
+  };
+  pc.onconnectionstatechange=()=>{
+    if(pc.connectionState==="connected"){$("connStatusPill").textContent="● متصل";$("connStatusPill").style.background="#dcfce7";$("connStatusPill").style.color="#166534";}
+    if(pc.connectionState==="failed"||pc.connectionState==="disconnected"||pc.connectionState==="closed"){S.webrtcAudioOk=false;S.webrtcVideoOk=false;}
+  };
+  try{
+    await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+    const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+    mqttPub("sig",{type:"answer",target:msg.from,sdp:pc.localDescription});
+  }catch(e){}
+}
+
+/* ========== Mic / Camera ========== */
+function updateMicUI(){
+  const b=$("micBtn");b.classList.toggle("active",S.micOn);b.classList.toggle("warning",!S.micOn);
+  b.innerHTML=S.micOn?`<svg><use href="#i-mic"></use></svg><span>میکروفن</span>`:`<svg><use href="#i-micoff"></use></svg><span>قطع</span>`;
+  if(S.role==="presenter")mqttPub("sig",{type:"host_mic_state",mic:S.micOn});
+  else mqttPub("sig",{type:"mic_state",name:S.name,mic:S.micOn});
+  renderParticipants();
+}
+async function ensureMic(forceOn){
+  if(S.micBusy)return false;S.micBusy=true;
+  try{
+    if(!S.localStream)S.localStream=new MediaStream();
+    if(forceOn!==false){
+      let tracks=S.localStream.getAudioTracks().filter(t=>t.readyState==="live");
+      if(!tracks.length){
+        const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+        const nt=ms.getAudioTracks()[0];S.localStream.addTrack(nt);tracks=[nt];
+        connectMicToEngine(S.localStream);
+        // add to participant PC if exists? use MQTT fallback instead
+      }
+      tracks.forEach(t=>t.enabled=true);S.micOn=true;
+    }
+    return true;
+  }catch(e){toast("دسترسی به میکروفن داده نشد. لطفاً اجازه میکروفن را در مرورگر تأیید کنید.","bad");return false;}
+  finally{S.micBusy=false;}
+}
+async function toggleMic(){
+  ensureAudio();
+  if(!S.micOn){
+    const ok=await ensureMic(true);
+    if(!ok)return;
+    updateMicUI();toast("میکروفن روشن شد.","good");
+  } else {
+    S.micOn=false;S.localStream?.getAudioTracks().forEach(t=>t.enabled=false);
+    updateMicUI();toast("میکروفن قطع شد.","good");
+  }
+}
+function setMicForced(on){
+  if(on){ensureMic(true).then(ok=>{if(ok){S.micOn=true;updateMicUI();toast("میکروفن شما توسط ارائه‌دهنده باز شد.","good");}});}
+  else{S.micOn=false;S.localStream?.getAudioTracks().forEach(t=>t.enabled=false);updateMicUI();toast("میکروفن شما توسط ارائه‌دهنده قطع شد.","bad");}
+}
+async function ensureCam(){
+  if(!S.localStream)S.localStream=new MediaStream();
+  try{
+    if(!S.localStream.getVideoTracks().filter(t=>t.readyState==="live").length){
+      const cam=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:S.lowData?180:360},height:{ideal:S.lowData?135:270},frameRate:S.lowData?8:15},audio:false});
+      cam.getVideoTracks().forEach(t=>S.localStream.addTrack(t));
+    }
+    $("localVideo").srcObject=S.localStream;S.camOn=true;
+    $("sidebarTeacherVideo").srcObject=S.localStream;
+    $("sidebarVideoBox").classList.add("camera-on");$("svPlaceholder").style.display="none";
+    $("camBtn").classList.add("active");
+    return true;
+  }catch(e){toast("دسترسی به دوربین داده نشد. لطفاً اجازه دوربین را تأیید کنید.","bad");return false;}
+}
+async function toggleCamera(){
+  if(S.role!=="presenter"){toast("دوربین فقط برای ارائه‌دهنده فعال است.","bad");return;}
+  if(S.camOn){
+    S.camOn=false;S.localStream?.getVideoTracks().forEach(t=>{t.stop();S.localStream.removeTrack(t);});
+    $("sidebarVideoBox").classList.remove("camera-on");$("svPlaceholder").style.display="";$("camBtn").classList.remove("active");
+    mqttPub("sig",{type:"host_cam_state",camOn:false});
+  } else {
+    const ok=await ensureCam();if(!ok)return;
+    mqttPub("sig",{type:"host_cam_state",camOn:true});
+  }
+  sendFrameNow();
+}
+function toggleLowData(){S.lowData=!S.lowData;$("lowDataBtn").classList.toggle("warning",S.lowData);toast(S.lowData?"حالت کم‌مصرف فعال شد.":"حالت عادی فعال شد.","good");}
+
+/* ========== Participants rendering / host controls ========== */
+function renderParticipants(){
+  const arr=[];
+  if(S.role==="presenter"){
+    arr.push({id:"me",name:S.name+" (ارائه‌دهنده)",role:"ارائه‌دهنده",mic:S.micOn,promoted:true,isSelf:true});
+    S.peers.forEach((p,pid)=>arr.push({id:pid,name:p.name,role:p.promoted?"کمک‌ارائه‌دهنده":"شرکت‌کننده",mic:p.mic,promoted:p.promoted,perms:p.perms,isSelf:false}));
+  } else {
+    arr.push({id:"me",name:S.name+" (شما)",role:S.promoted?"کمک‌ارائه‌دهنده":"شرکت‌کننده",mic:S.micOn,isSelf:true});
+    arr.push({id:"host",name:S.hostName||"ارائه‌دهنده",role:"ارائه‌دهنده",mic:S.hostMicOn,isSelf:false});
+  }
+  $("peopleCount").textContent=String(arr.length);
+  $("participantsList").innerHTML=arr.map(u=>{
+    const pal=palFor(u.name);const speak=S.speaking.has(u.id==="host"?(S.hostId||"host"):u.id)|| (u.isSelf&&S.speaking.has(S.myId));
+    const showHostCtl=S.role==="presenter"&&!u.isSelf;
+    return `<div class="user-row" style="padding:4px 5px">
+      <div class="user-avatar" style="background:${pal[3]};width:22px;height:22px;font-size:8.5px">${safe(initials(u.name))}</div>
+      <div class="user-meta">
+        <strong style="font-size:9px">${speak?'<span class="speaking-badge">🎤</span>':''}${safe(u.name)}</strong>
+        <span style="font-size:7.5px">${safe(u.role)} · ${u.mic?"🎤 روشن":"🔇 قطع"}</span>
+      </div>
+      ${showHostCtl?`<div class="user-actions">
+        <button class="ua-btn ${u.promoted?'promoted':''}" title="ارتقا" onclick="togglePromote('${u.id}')">👑</button>
+        <button class="ua-btn" title="${u.mic?'قطع میکروفن':'وصل میکروفن'}" onclick="toggleStudentMic('${u.id}')">${u.mic?'🔇':'🎤'}</button>
+        <button class="ua-btn danger" title="اخراج" onclick="kickStudent('${u.id}')">✖</button>
+        ${u.promoted?`<button class="ua-btn ${S.guestShow?'on':''}" title="نمایش/بستن فایل مهمان" onclick="toggleGuestShow()">🖼️</button><button class="ua-btn ${u.perms?.board?'on':''}" title="اجازه وایت‌برد" onclick="togglePerm('${u.id}','board')">🎨</button><button class="ua-btn ${u.perms?.screen?'on':''}" title="اجازه اشتراک صفحه" onclick="togglePerm('${u.id}','screen')">🖥️</button>`:''}
+      </div>`:""}
+    </div>`;
+  }).join("");
+}
+function togglePromote(pid){
+  const e=S.peers.get(pid);if(!e)return;
+  e.promoted=!e.promoted;
+  if(e.promoted)e.perms={file:true,board:false,screen:false};else e.perms={file:false,board:false,screen:false};
+  mqttPub("sig",{type:"role_update",target:pid,promoted:e.promoted,perms:e.perms});
+  toast(e.promoted?`${e.name} به کمک‌ارائه‌دهنده ارتقا یافت (میکروفن و فایل).`:`${e.name} به شرکت‌کننده تبدیل شد.`,"good");
+  renderParticipants();
+}
+function togglePerm(pid,key){
+  const e=S.peers.get(pid);if(!e||!e.promoted)return;
+  e.perms[key]=!e.perms[key];
+  mqttPub("sig",{type:"role_update",target:pid,promoted:true,perms:e.perms});
+  toast(`دسترسی ${key==="board"?"وایت‌برد":"اشتراک صفحه"} ${e.perms[key]?"فعال":"غیرفعال"} شد.`,"good");
+  renderParticipants();
+}
+function toggleStudentMic(pid){
+  const e=S.peers.get(pid);if(!e)return;
+  e.mic=!e.mic;
+  const audioEl=S.peerAudioEls.get(pid);if(audioEl)audioEl.muted=!e.mic;
+  mqttPub("sig",{type:"force_mic",target:pid,on:e.mic});
+  renderParticipants();
+  toast(`میکروفن ${e.name} ${e.mic?"باز":"قطع"} شد.`,"good");
+}
+function kickStudent(pid){
+  const e=S.peers.get(pid);if(!e)return;
+  mqttPub("sig",{type:"kick",target:pid});
+  const pc=S.pcs.get(pid);if(pc){try{pc.close();}catch(e){}S.pcs.delete(pid);}
+  const rec=[...S.attendance].reverse().find(a=>a.peerId===pid&&!a.leaveTime);if(rec)rec.leaveTime=Date.now();
+  S.peers.delete(pid);renderParticipants();renderAttendance();
+  toast(`${e.name} اخراج شد.`,"good");
+}
+function toggleGuestShow(){
+  if(S.role!=="presenter")return;
+  S.guestShow=!S.guestShow;
+  if(!S.guestShow)S.guestImg=null;
+  mqttPub("state",{type:"guest_show",show:S.guestShow});
+  if(!S.guestShow)mqttPub("state",{type:"guest_clear"});
+  renderParticipants();sendFrameNow();
+  toast(S.guestShow?"فایل کمک‌ارائه‌دهنده نمایش داده می‌شود.":"فایل مهمان بسته شد.","good");
+}
+
+/* ========== Attendance / Reports ========== */
+function renderAttendance(){
+  const w=$("attendanceWrap");if(!w)return;
+  if(!S.attendance.length){w.innerHTML=`<p class="muted" style="font-size:10.5px;text-align:center">سابقه‌ای ثبت نشده است.</p>`;return;}
+  const rows=S.attendance.map((a,i)=>{
+    const dur=a.leaveTime?Math.max(1,Math.round((a.leaveTime-a.joinTime)/60000)):Math.max(1,Math.round((Date.now()-a.joinTime)/60000));
+    return `<tr><td>${i+1}</td><td>${safe(a.name)}</td><td>${safe(a.role)}</td><td>${fmtTime(a.joinTime)}</td><td>${a.leaveTime?fmtTime(a.leaveTime):"در جلسه"}</td><td>${dur} دقیقه</td></tr>`;
+  }).join("");
+  w.innerHTML=`<table class="att-table"><thead><tr><th>#</th><th>نام</th><th>نقش</th><th>ورود</th><th>خروج</th><th>مدت</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function downloadAttendanceCSV(){
+  const now=Date.now();let csv="\uFEFFردیف,نام,نقش,زمان ورود,زمان خروج,مدت (دقیقه)\n";
+  S.attendance.forEach((a,i)=>{const dur=a.leaveTime?Math.max(1,Math.round((a.leaveTime-a.joinTime)/60000)):Math.max(1,Math.round((now-a.joinTime)/60000));csv+=`${i+1},"${a.name}","${a.role}","${fmtTime(a.joinTime)}","${a.leaveTime?fmtTime(a.leaveTime):"در جلسه"}",${dur}\n`;});
+  const b=new Blob([csv],{type:"text/csv;charset=utf-8;"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`Attendance-${S.room}.csv`;a.click();toast("حضور و غیاب دانلود شد.","good");
+}
+function openReportsModal(){renderAttendance();renderExamResults();$("reportsModal").classList.remove("hidden");}
+
+/* ========== Chat ========== */
+function handleChat(msg){
+  if(msg.type==="chat_edit"){const it=S.chatHistory.find(c=>c.id===msg.id);if(it){it.text=msg.text;it.edited=true;renderChat();}return;}
+  if(msg.type==="chat_delete"){S.chatHistory=S.chatHistory.filter(c=>c.id!==msg.id);renderChat();return;}
+  S.chatHistory.push({id:msg.id||Date.now()+Math.random(),senderName:msg.senderName||"کاربر",senderId:msg.from,text:msg.text,isMine:false,replyTo:msg.replyTo||null,time:msg.time||Date.now(),edited:false});
+  renderChat();
+}
+function renderChat(){
+  const w=$("chatMessages");if(!w)return;
+  if(!S.chatHistory.length){w.innerHTML=`<div class="chat-bubble" style="background:#f1f5f9;color:#334155"><div class="cb-head"><span class="cb-dot" style="background:#0284c7"></span>سیستم</div>به چت جلسه خوش آمدید.</div>`;return;}
+  w.innerHTML=S.chatHistory.map((m,i)=>{
+    const p=palFor(m.senderName);const time=new Date(m.time).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+    const canEdit=m.isMine;const canDel=m.isMine||S.role==="presenter";
+    return `<div class="chat-bubble ${m.isMine?"mine":""}" style="background:${p[0]};border-color:${p[1]};color:${p[2]}">
+      <div class="cb-head"><span class="cb-dot" style="background:${p[3]}"></span><span>${safe(m.senderName)}</span>${m.edited?'<span style="font-size:8px;opacity:.7">(ویرایش)</span>':""}<span class="cb-time">${time}</span>
+      <button class="chat-act-btn" onclick="replyTo(${i})">↩</button>${canEdit?`<button class="chat-act-btn" onclick="editChat(${i})">✏️</button>`:""}${canDel?`<button class="chat-act-btn del" onclick="delChat(${i})">🗑️</button>`:""}</div>
+      ${m.replyTo?`<div class="reply-quote">↪ ${safe(m.replyTo.name)}: ${safe(m.replyTo.text)}</div>`:""}
+      <div>${safe(m.text)}</div></div>`;
+  }).join("");
+  w.scrollTop=w.scrollHeight;
+}
+function replyTo(i){const m=S.chatHistory[i];if(!m)return;S.replyTo={name:m.senderName,text:m.text};$("replyText").textContent=`پاسخ به ${m.senderName}: ${m.text.slice(0,40)}`;$("replyBar").classList.remove("hidden");$("chatInput").focus();}
+function cancelReply(){S.replyTo=null;$("replyBar").classList.add("hidden");}
+function editChat(i){const m=S.chatHistory[i];if(!m||!m.isMine)return;const nv=prompt("ویرایش پیام:",m.text);if(nv===null)return;const v=nv.trim();if(!v)return;m.text=v;m.edited=true;renderChat();mqttPub("chat",{type:"chat_edit",id:m.id,text:v});}
+function delChat(i){const m=S.chatHistory[i];if(!m)return;if(!(m.isMine||S.role==="presenter"))return;S.chatHistory.splice(i,1);renderChat();mqttPub("chat",{type:"chat_delete",id:m.id});}
+function sendChat(){
+  if(S.chatLocked&&S.role!=="presenter"){toast("چت توسط ارائه‌دهنده قفل شده است.","bad");return;}
+  const inp=$("chatInput");const txt=inp.value.trim();if(!txt)return;
+  const id=Date.now()+Math.random();
+  S.chatHistory.push({id,senderName:S.name,text:txt,isMine:true,replyTo:S.replyTo,time:Date.now(),edited:false});
+  renderChat();mqttPub("chat",{id,senderName:S.name,text:txt,replyTo:S.replyTo,time:Date.now()});
+  inp.value="";cancelReply();saveState();
+}
+function setChatLockedUI(locked){S.chatLocked=locked;$("chatLockedBanner").classList.toggle("hidden",!locked);$("chatInputArea").classList.toggle("hidden",locked&&S.role!=="presenter");$("lockChatBtn").textContent=locked?"🔓 باز کردن":"🔒 قفل";}
+function toggleChatLock(){if(S.role!=="presenter")return;S.chatLocked=!S.chatLocked;setChatLockedUI(S.chatLocked);mqttPub("state",{type:"chat_lock",locked:S.chatLocked});toast(S.chatLocked?"چت قفل شد.":"چت باز شد.","good");}
+function clearChatForAll(){if(S.role!=="presenter")return;if(!confirm("کل پیام‌ها پاک شود؟"))return;S.chatHistory=[];renderChat();mqttPub("state",{type:"chat_clear"});}
+function raiseHand(){chime();if(S.role==="participant"){mqttPub("event",{type:"hand",name:S.name});toast("درخواست صحبت ارسال شد.","good");}else toast("شما ارائه‌دهنده هستید.","good");}
+function openChatTab(){if(window.innerWidth<=860)$("rightSidebar").classList.add("mobile-open");$("chatInput")?.focus();}
+function toggleMobileSidebar(f){const sb=$("rightSidebar");if(typeof f==="boolean")sb.classList.toggle("mobile-open",f);else sb.classList.toggle("mobile-open");}
+function toggleMaximizeStage(){$("meetingBody").classList.toggle("stage-maximized");resizeStageBox();}
+function hideTeacherBox(){$("sidebarVideoBox").style.display="none";$("restoreTeacherBoxBtn").classList.remove("hidden");}
+function showTeacherBox(){$("sidebarVideoBox").style.display="grid";$("restoreTeacherBoxBtn").classList.add("hidden");}
+function openEnlargedTeacher(){const v=$("enlargedTeacherVideo");const src=S.role==="presenter"?$("localVideo"):$("sidebarTeacherVideo");if(src&&src.srcObject){v.srcObject=src.srcObject;v.play().catch(()=>{});}else if(S.localStream){v.srcObject=S.localStream;v.play().catch(()=>{});}else{toast("تصویری برای نمایش نیست.","bad");return;}$("enlargeTeacherModal").classList.remove("hidden");}
+
+/* ========== Poll & Exam ========== */
+function openPollModal(){$("pollQ").value="";$("pollO1").value="";$("pollO2").value="";$("pollO3").value="";$("pollO4").value="";$("pollModal").classList.remove("hidden");}
+function launchPoll(){
+  const q=$("pollQ").value.trim(),opts=[$("pollO1").value.trim(),$("pollO2").value.trim(),$("pollO3").value.trim(),$("pollO4").value.trim()].filter(Boolean);
+  if(!q||opts.length<2){toast("سؤال و حداقل دو گزینه وارد کنید.","bad");return;}
+  const poll={id:Date.now(),question:q,options:opts.map(t=>({text:t,votes:0}))};S.activePoll=poll;closeModal("pollModal");
+  mqttPub("state",{type:"poll_start",poll});showTeacherPoll(poll);toast("نظرسنجی ارسال شد.","good");
+}
+function showStudentPoll(poll){
+  S.activePoll=poll;$("studentPollCard").innerHTML=`<h3>📊 ${safe(poll.question)}</h3>${poll.options.map((o,i)=>`<button class="poll-option" onclick="votePoll(${i})">${safe(o.text)}</button>`).join("")}`;
+  $("studentPollOverlay").classList.remove("hidden");
+}
+function votePoll(i){if(!S.activePoll)return;mqttPub("event",{type:"poll_vote",idx:i});$("studentPollOverlay").classList.add("hidden");toast("رأی شما ثبت شد.","good");}
+function showTeacherPoll(poll){
+  const total=poll.options.reduce((a,b)=>a+b.votes,0)||1;
+  $("teacherPollCard").innerHTML=`<h3>📊 نتایج: ${safe(poll.question)}</h3>${poll.options.map(o=>{const p=Math.round(o.votes/total*100);return `<div class="poll-result-row"><div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${p}%"></div><div class="poll-bar-text"><span>${safe(o.text)}</span><span>${o.votes} (${p}%)</span></div></div></div>`;}).join("")}<button class="btn secondary block" onclick="endPoll()">پایان نظرسنجی</button>`;
+  $("teacherPollOverlay").classList.remove("hidden");
+}
+function endPoll(){S.activePoll=null;$("teacherPollOverlay").classList.add("hidden");mqttPub("state",{type:"poll_end"});}
+let examQCount=0;
+function openExamModal(){$("examTitle").value="";$("examQuestions").innerHTML="";examQCount=0;addExamQ();$("examModal").classList.remove("hidden");}
+function addExamQ(){
+  const idx=examQCount++;const d=document.createElement("div");d.className="exam-q-card";d.dataset.idx=idx;
+  d.innerHTML=`<div style="display:flex;justify-content:space-between"><strong style="font-size:11px;color:#0284c7">سؤال ${idx+1}</strong>${idx?`<button class="btn small red" onclick="this.closest('.exam-q-card').remove()">حذف</button>`:""}</div>
+  <input class="field exam-q-text" placeholder="متن سؤال..." style="margin:4px 0">
+  <div class="two"><input class="field exam-opt" placeholder="گزینه ۱"><input class="field exam-opt" placeholder="گزینه ۲"><input class="field exam-opt" placeholder="گزینه ۳"><input class="field exam-opt" placeholder="گزینه ۴"></div>
+  <label class="label">پاسخ صحیح</label><select class="field exam-correct"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select>`;
+  $("examQuestions").appendChild(d);
+}
+function previewExam(){
+  const title=$("examTitle").value.trim()||"آزمون جلسه";const mode=$("examMode").value;
+  const blocks=Array.from(document.querySelectorAll("#examQuestions .exam-q-card"));if(!blocks.length){toast("حداقل یک سؤال اضافه کنید.","bad");return;}
+  const qs=[];
+  for(let i=0;i<blocks.length;i++){
+    const b=blocks[i];const qt=b.querySelector(".exam-q-text").value.trim();
+    const opts=Array.from(b.querySelectorAll(".exam-opt")).map(x=>x.value.trim()).filter(Boolean);
+    const ci=Number(b.querySelector(".exam-correct").value);
+    if(!qt||opts.length<2){toast(`سؤال ${i+1} کامل نیست.`,"bad");return;}
+    if(ci>=opts.length){toast(`پاسخ صحیح سؤال ${i+1} معتبر نیست.`,"bad");return;}
+    qs.push({q:qt,options:opts,correctIndex:ci});
+  }
+  S.examDraft={title,mode,questions:qs};
+  $("examPreview").innerHTML=`<b>${safe(title)}</b> · ${mode==="step"?"تک‌به‌تک":"تجمیعی"} · ${qs.length} سؤال<br>${qs.map((q,i)=>`<div>س${i+1}: ${safe(q.q)} <span style="color:#059669">(پاسخ: ${q.correctIndex+1})</span></div>`).join("")}`;
+  closeModal("examModal");$("confirmExamModal").classList.remove("hidden");
+}
+function broadcastExam(){
+  const d=S.examDraft;if(!d)return;const id=Date.now();S.activeExam={id,...d};S.examSubs.set(id,{});
+  const pub={id,title:d.title,mode:d.mode,questions:d.questions.map(q=>({q:q.q,options:q.options}))};
+  mqttPub("state",{type:"exam_start",exam:pub});closeModal("confirmExamModal");renderExamResults();toast("آزمون ارسال شد.","good");
+}
+function showStudentExam(exam){S.studentExam=exam;S.studentStep=0;S.studentAnswers=new Array(exam.questions.length).fill(null);renderStudentExam();$("studentExamOverlay").classList.remove("hidden");}
+function renderStudentExam(){
+  const ex=S.studentExam;if(!ex)return;const card=$("studentExamCard");const total=ex.questions.length;const mode=ex.mode||"all";
+  if(mode==="step"){
+    const qi=S.studentStep,q=ex.questions[qi],sel=S.studentAnswers[qi];
+    card.innerHTML=`<span class="exam-hero-badge">📝 ${safe(ex.title)} · ${qi+1}/${total}</span><div class="exam-q-card"><h4>${qi+1}. ${safe(q.q)}</h4>${q.options.map((o,oi)=>`<label class="exam-opt-label" ${sel===oi?'style="background:#e0f2fe;border-color:#7c3aed"':""}><input type="radio" name="sq_${qi}" value="${oi}" ${sel===oi?"checked":""} onchange="S.studentAnswers[${qi}]=${oi};renderStudentExam()"><span class="exam-opt-badge opt-${oi}">${["A","B","C","D"][oi]}</span><span>${safe(o)}</span></label>`).join("")}</div><div style="display:flex;gap:6px"><button class="btn secondary" onclick="S.studentStep--;renderStudentExam()" ${qi===0?"disabled":""}>قبلی</button>${qi<total-1?`<button class="btn" onclick="S.studentStep++;renderStudentExam()">بعدی</button>`:`<button class="btn green" onclick="submitStudentExam()">✅ ثبت نهایی</button>`}</div>`;
+  } else {
+    card.innerHTML=`<span class="exam-hero-badge">📝 ${safe(ex.title)} · ${total} سؤال</span>${ex.questions.map((q,qi)=>`<div class="exam-q-card"><h4>${qi+1}. ${safe(q.q)}</h4>${q.options.map((o,oi)=>`<label class="exam-opt-label"><input type="radio" name="eq_${qi}" value="${oi}"><span class="exam-opt-badge opt-${oi}">${["A","B","C","D"][oi]}</span><span>${safe(o)}</span></label>`).join("")}</div>`).join("")}<button class="btn green block" onclick="submitStudentExam()">✅ ثبت پاسخ‌ها</button>`;
+  }
+}
+function submitStudentExam(){
+  const ex=S.studentExam;if(!ex)return;const total=ex.questions.length;const ans=[];
+  if((ex.mode||"all")==="step"){
+    for(let i=0;i<total;i++){if(S.studentAnswers[i]===null){S.studentStep=i;renderStudentExam();toast(`به سؤال ${i+1} پاسخ دهید.`,"bad");return;}ans.push(S.studentAnswers[i]);}
+  } else {
+    for(let i=0;i<total;i++){const s=document.querySelector(`input[name="eq_${i}"]:checked`);if(!s){toast(`به سؤال ${i+1} پاسخ دهید.`,"bad");return;}ans.push(Number(s.value));}
+  }
+  mqttPub("event",{type:"exam_submit",examId:ex.id,studentId:S.myId,name:S.name,answers:ans,time:Date.now()});
+  $("studentExamCard").innerHTML=`<div style="text-align:center;padding:14px"><div style="font-size:40px">🎉</div><h3>پاسخ‌ها ثبت شد</h3><button class="btn green" onclick="document.getElementById('studentExamOverlay').classList.add('hidden')">باشه</button></div>`;
+}
+function handleExamSubmit(msg){
+  if(!S.activeExam||S.activeExam.id!==msg.examId)return;
+  const subs=S.examSubs.get(msg.examId)||{};let cc=0;
+  S.activeExam.questions.forEach((q,i)=>{if(msg.answers&&msg.answers[i]===q.correctIndex)cc++;});
+  const total=S.activeExam.questions.length;subs[msg.studentId]={name:msg.name,answers:msg.answers,correct:cc,total,score:Math.round(cc/total*100),time:msg.time};
+  S.examSubs.set(msg.examId,subs);renderExamResults();toast(`پاسخ آزمون ${msg.name} دریافت شد.`,"good");
+}
+function renderExamResults(){
+  const w=$("examResultsWrap"),st=$("examStatus");if(!w||!st)return;
+  if(!S.activeExam){st.textContent="آزمونی برگزار نشده است.";w.innerHTML="";return;}
+  const subs=S.examSubs.get(S.activeExam.id)||{};const arr=Object.values(subs);
+  st.textContent=`${S.activeExam.title} (${S.activeExam.mode==="step"?"تک‌به‌تک":"تجمیعی"}) · ${arr.length} پاسخ`;
+  if(!arr.length){w.innerHTML=`<p class="muted" style="font-size:10.5px;text-align:center">پاسخی دریافت نشده.</p>`;return;}
+  w.innerHTML=`<table class="att-table"><thead><tr><th>#</th><th>نام</th><th>صحیح</th><th>نمره</th><th>زمان</th></tr></thead><tbody>${arr.map((e,i)=>`<tr><td>${i+1}</td><td>${safe(e.name)}</td><td>${e.correct}/${e.total}</td><td><b>${e.score}</b></td><td>${fmtTime(e.time)}</td></tr>`).join("")}</tbody></table>`;
+}
+function downloadExamCSV(){
+  if(!S.activeExam){toast("آزمونی برگزار نشده.","bad");return;}
+  const subs=S.examSubs.get(S.activeExam.id)||{};const arr=Object.values(subs);
+  if(!arr.length){toast("پاسخی دریافت نشده.","bad");return;}
+  let csv=`\uFEFFآزمون: ${S.activeExam.title}\nردیف,نام,صحیح,کل,نمره,زمان\n`;
+  arr.forEach((e,i)=>{csv+=`${i+1},"${e.name}",${e.correct},${e.total},${e.score},"${fmtTime(e.time)}"\n`;});
+  const b=new Blob([csv],{type:"text/csv;charset=utf-8;"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`Exam-${S.room}.csv`;a.click();toast("نتایج آزمون دانلود شد.","good");
+}
+
+/* ========== Recording (stage + mixed audio) ========== */
+async function toggleRecording(){if(S.recording)stopRecording();else startRecording();}
+function startRecording(){
+  if(!window.MediaRecorder){toast("مرورگر ضبط را پشتیبانی نمی‌کند.","bad");return;}
+  ensureAudio();
+  const c=document.createElement("canvas");c.width=960;c.height=540;const ctx=c.getContext("2d");S.recCanvas=c;S.recCtx=ctx;
+  const vStream=c.captureStream(10);const combined=new MediaStream();vStream.getVideoTracks().forEach(t=>combined.addTrack(t));
+  // include all audio from recBus plus newly connected media/peers
+  S.recChunks=[];
+  const aTrack=S.recDest.stream.getAudioTracks()[0];if(aTrack)combined.addTrack(aTrack);
+  const mime=["video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+  S.recorder=new MediaRecorder(combined,mime?{mimeType:mime,videoBitsPerSecond:700000,audioBitsPerSecond:96000}:undefined);
+  S.recorder.ondataavailable=e=>{if(e.data&&e.data.size)S.recChunks.push(e.data);};
+  S.recorder.onstop=()=>{
+    if(!S.recChunks.length){toast("داده‌ای ضبط نشد.","bad");return;}
+    const b=new Blob(S.recChunks,{type:mime||"video/webm"});const u=URL.createObjectURL(b);
+    $("recordedPreview").src=u;$("recordedMeta").textContent=`حجم: ${(b.size/1048576).toFixed(2)} مگابایت · شامل تصویر استیج، صدای ارائه‌دهنده، فایل‌ها و شرکت‌کنندگان`;
+    const d=$("downloadRecorded");d.href=u;d.download=`Meeting-${S.room}-${Date.now()}.webm`;$("recordingModal").classList.remove("hidden");
+  };
+  S.recorder.start(400);S.recording=true;$("recordBtn").classList.add("rec");$("recIndicator").classList.remove("hidden");
+  if(S.recInt)clearInterval(S.recInt);
+  S.recInt=setInterval(()=>{
+    if(!S.recording)return;
+    // draw stage canvas full
+    ctx.fillStyle="#0f172a";ctx.fillRect(0,0,960,540);
+    if(S.stageCanvas)ctx.drawImage(S.stageCanvas,0,0,960,540);
+    // header
+    ctx.fillStyle="rgba(15,23,42,.85)";ctx.fillRect(0,0,960,38);
+    ctx.fillStyle="#fff";ctx.font="bold 16px Vazirmatn";ctx.textAlign="right";ctx.fillText(`${S.title} | کد: ${S.room}`,940,24);
+    ctx.textAlign="left";ctx.fillStyle="#7dd3fc";ctx.fillText(`زمان: ${$("timer").textContent}`,20,24);
+    // bottom chat ticker
+    ctx.fillStyle="rgba(15,23,42,.82)";ctx.fillRect(0,510,960,30);
+    ctx.fillStyle="#e2e8f0";ctx.font="13px Vazirmatn";ctx.textAlign="right";
+    const last=S.chatHistory.length?S.chatHistory[S.chatHistory.length-1]:null;
+    ctx.fillText(last?`${last.senderName}: ${last.text.slice(0,70)}`:"در حال ضبط جلسه...",940,530);
+    // ensure media audio connected to recBus
+    if(S.mediaVideo)connectMediaElToEngine(S.mediaVideo);
+    if(S.mediaAudio)connectMediaElToEngine(S.mediaAudio);
+    // connect peer audio elements to recBus once
+    S.peerAudioEls.forEach((a,pid)=>{
+      if(a.srcObject&&!a._recConnected){try{const src=S.audioCtx.createMediaStreamSource(a.srcObject);src.connect(S.recBus);a._recConnected=true;}catch(e){}}
+    });
+  },100);
+  toast("ضبط جلسه شروع شد (تصویر + صدا).","good");
+}
+function stopRecording(){
+  S.recording=false;if(S.recInt)clearInterval(S.recInt);
+  $("recordBtn").classList.remove("rec");$("recIndicator").classList.add("hidden");
+  try{S.recorder?.requestData();S.recorder?.stop();}catch(e){}
+}
+
+/* ========== End / Leave / Locks ========== */
+function endMeetingCompletely(){
+  if(S.role!=="presenter"){toast("فقط ارائه‌دهنده می‌تواند جلسه را پایان دهد.","bad");return;}
+  if(!confirm("جلسه به‌طور کامل پایان یابد؟ شرکت‌کنندگان دیگر امکان بازگشت ندارند."))return;
+  S.ended=true;localStorage.setItem("om_ended_"+S.room,"1");
+  const payload={type:"meeting_ended",msg:"رویداد به اتمام رسیده است"};
+  mqttPub("state",payload);mqttPub("event",payload);
+  setTimeout(()=>{mqttPub("state",payload);mqttPub("event",payload);},600);
+  setTimeout(()=>{mqttPub("state",payload);mqttPub("event",payload);},1400);
+  saveState();
+  setTimeout(()=>{forceEnded();},500);
+}
+function forceEnded(){
+  S.ended=true;localStorage.setItem("om_ended_"+S.room,"1");
+  clearInterval(S.timerInt);clearInterval(S.hbInt);clearInterval(S.renderInt);clearInterval(S.fallbackInt);
+  if(S.recording)stopRecording();
+  if(S.mqttPool)try{S.mqttPool.forEach(m=>m.ws&&m.ws.close());}catch(e){}
+  S.pcs.forEach(pc=>{try{pc.close();}catch(e){}});
+  S.localStream?.getTracks().forEach(t=>t.stop());
+  $("meeting").classList.add("hidden");$("home").classList.add("hidden");$("endedScreen").classList.remove("hidden");
+  try{history.replaceState(null,"",location.pathname+"#ended");}catch(e){}
+}
+function leaveMeeting(){
+  if(S.recording)stopRecording();
+  if(S.role==="participant"){
+    if(!confirm("از جلسه خارج می‌شوید؟"))return;
+    forceCloseParticipant("از جلسه خارج شدید.");return;
+  }
+  if(!confirm("از جلسه خارج می‌شوید؟ (با لینک ارائه‌دهنده می‌توانید برگردید)"))return;
+  mqttPub("sig",{type:"host_leave"});
+  saveState();
+  clearInterval(S.timerInt);clearInterval(S.hbInt);clearInterval(S.renderInt);clearInterval(S.fallbackInt);
+  if(S.mqttPool)try{S.mqttPool.forEach(m=>m.ws&&m.ws.close());}catch(e){}
+  S.pcs.forEach(pc=>{try{pc.close();}catch(e){}});
+  S.localStream?.getTracks().forEach(t=>t.stop());
+  $("meeting").classList.add("hidden");$("home").classList.remove("hidden");
+  try{history.replaceState(null,"",location.pathname);}catch(e){}
+}
+function forceCloseParticipant(reason){
+  clearInterval(S.timerInt);clearInterval(S.hbInt);clearInterval(S.renderInt);clearInterval(S.fallbackInt);
+  if(S.recording)stopRecording();
+  if(S.mqttPool)try{S.mqttPool.forEach(m=>m.ws&&m.ws.close());}catch(e){}
+  S.pcs.forEach(pc=>{try{pc.close();}catch(e){}});
+  S.localStream?.getTracks().forEach(t=>t.stop());
+  sessionStorage.setItem("om_student_mode","1");
+  $("meeting").classList.add("hidden");$("home").classList.add("hidden");$("goodbyeScreen").classList.remove("hidden");
+  $("goodbyeTitle").textContent=reason||"از جلسه خارج شدید";
+  try{history.replaceState(null,"",location.pathname+"#left");}catch(e){}
+}
+
+/* ========== Layout Dock ========== */
+const DOCK_ITEMS=[{id:"micBtn",l:"میکروفن"},{id:"handBtn",l:"درخواست صحبت"},{id:"chatBtn",l:"چت"},{id:"lowDataBtn",l:"کم مصرف"},{id:"camBtn",l:"دوربین"},{id:"screenBtn",l:"اشتراک صفحه"},{id:"uploadBtn",l:"فایل/ویدئو"},{id:"boardBtn",l:"وایت‌برد"},{id:"pollBtn",l:"نظرسنجی"},{id:"examBtn",l:"آزمون"},{id:"recordBtn",l:"ضبط جلسه"}];
+function getDock(){try{const a=JSON.parse(localStorage.getItem(KEY_DOCK)||"null");if(Array.isArray(a)&&a.length)return a;}catch(e){}return DOCK_ITEMS.map((x,i)=>({id:x.id,visible:true,order:i}));}
+function applyDock(){const l=getDock();l.forEach(it=>{const el=$(it.id);if(el){el.style.order=String(it.order);if(!it.visible&&S.role==="presenter")el.style.display="none";else if(S.role==="presenter")el.style.display="";}});}
+function openLayoutModal(){const l=getDock();$("dockCustomizer").innerHTML=l.map((it,i)=>`<div class="user-row" style="padding:4px 6px"><strong style="flex:1;font-size:11px">${DOCK_ITEMS.find(x=>x.id===it.id)?.l||it.id}</strong><label style="font-size:10.5px"><input type="checkbox" ${it.visible?"checked":""} onchange="toggleDock(${i},this.checked)"> نمایش</label><button class="btn small secondary" onclick="moveDock(${i},-1)">▲</button><button class="btn small secondary" onclick="moveDock(${i},1)">▼</button></div>`).join("");$("layoutModal").classList.remove("hidden");}
+function toggleDock(i,v){const l=getDock();l[i].visible=v;localStorage.setItem(KEY_DOCK,JSON.stringify(l));applyDock();openLayoutModal();}
+function moveDock(i,d){const l=getDock();const t=i+d;if(t<0||t>=l.length)return;[l[i],l[t]]=[l[t],l[i]];l.forEach((x,idx)=>x.order=idx);localStorage.setItem(KEY_DOCK,JSON.stringify(l));applyDock();openLayoutModal();}
+function resetDock(){localStorage.removeItem(KEY_DOCK);applyDock();openLayoutModal();}
+
+/* ========== Hash & Init ========== */
+function readHash(){
+  const h=location.hash.replace(/^#/,"");
+  if(h==="ended"){$("home").classList.add("hidden");$("endedScreen").classList.remove("hidden");return;}
+  if(h.startsWith("r=")){
+    const room=cleanCode(h.slice(2));
+    if(localStorage.getItem("om_ended_"+room)==="1"){$("home").classList.add("hidden");$("endedScreen").classList.remove("hidden");return;}
+    S.room=room;S.fromInvite=true;S.role="participant";sessionStorage.setItem("om_student_mode","1");
+    $("home").classList.add("hidden");$("designerCard").classList.add("hidden");setTimeout(openParticipantModal,80);return;
+  }
+  if(h.startsWith("t=")){
+    const u=decodeURIComponent(h.slice(2));
+    setTimeout(()=>{requestHostLogin();$("hostUser").value=u;$("hostPass").focus();},150);return;
+  }
+  if(h==="left"||sessionStorage.getItem("om_student_mode")==="1"){$("home").classList.add("hidden");$("goodbyeScreen").classList.remove("hidden");}
+}
+window.addEventListener("beforeunload",e=>{
+  if(!$("meeting").classList.contains("hidden")){
+    e.preventDefault();e.returnValue="آیا مطمئن هستید از جلسه خارج می‌شوید؟";return e.returnValue;
+  }
+});
+// Host peer cleanup
+setInterval(()=>{
+  if(S.role!=="presenter")return;
+  const now=Date.now();
+  S.peers.forEach((p,pid)=>{
+    if(now-p.lastSeen>25000){
+      const rec=[...S.attendance].reverse().find(a=>a.peerId===pid&&!a.leaveTime);if(rec)rec.leaveTime=now;
+      const pc=S.pcs.get(pid);if(pc){try{pc.close();}catch(e){}S.pcs.delete(pid);}
+      S.peers.delete(pid);const a=S.peerAudioEls.get(pid);if(a){a.srcObject=null;a.remove();S.peerAudioEls.delete(pid);}
+      renderParticipants();renderAttendance();
+    }
+  });
+},5000);
+
+readHash();
+</script>
+</body>
+</html>
